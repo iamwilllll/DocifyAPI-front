@@ -1,5 +1,14 @@
-import { ApiEndpointItem } from './components';
+import { useGetSections } from './hooks/useGetSections';
+import { Header, Footer, SectionContainer } from './layout';
 
 export default function App() {
-    return <div>{<ApiEndpointItem type="PUT" description="description test" />}</div>;
+    useGetSections();
+
+    return (
+        <div className="flex h-full flex-col px-10 py-10 text-white">
+            <Header />
+            <SectionContainer className="flex-1" />
+            <Footer />
+        </div>
+    );
 }
