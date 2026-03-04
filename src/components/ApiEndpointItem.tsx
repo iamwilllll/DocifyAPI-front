@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import type { HttpRequestItemProps } from '../types';
+import type { ApiEndpointItemProps } from '../types';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
-const typeStyles: Record<HttpRequestItemProps['type'], string> = {
+const typeStyles: Record<ApiEndpointItemProps['type'], string> = {
     POST: 'text-post',
     GET: 'text-get',
     PUT: 'text-put',
     DELETE: 'text-delete',
 };
 
-export function ApiEndpointItem({ className = '', type = 'POST', JsonSchema, URL, description }: HttpRequestItemProps) {
+export function ApiEndpointItem({ className = '', type = 'POST', JsonSchema, URL, description }: ApiEndpointItemProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
