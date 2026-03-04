@@ -1,7 +1,24 @@
 @import 'tailwindcss';
 
 :root {
+    --post: #14532d;
+    --put: #1e40af;
+    --delete: #6b1a1a;
+    --get: #4c1d95;
+    --body: #080e1c;
 }
 
 @theme {
+    --color-post: var(--post);
+    --color-put: var(--put);
+    --color-delete: var(--delete);
+    --color-get: var(--get);
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    width: 100%`;
+    background: var(--body);
 }
