@@ -14,24 +14,22 @@ export function ApiEndpointItem({ className = '', type = 'POST', JsonSchema, URL
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <div
-            className={`m-10 my-1 h-full min-h-12 w-full rounded-xl border border-current lg:w-200 ${typeStyles[type]} ${className} `}
-        >
+        <div className={`mx-10 my-1 h-full min-h-12  rounded-xl border border-current ${typeStyles[type]} ${className} `}>
             <div
                 onClick={() => setIsOpen(!isOpen)}
                 className={`flex h-full min-h-12 cursor-pointer items-center rounded-t-xl bg-current/20 ${typeStyles[type]} ${!isOpen ? 'rounded-xl' : ''}`}
             >
                 <div
-                    className={`flex h-full w-auto min-w-20 rounded-tl-xl bg-current lg:w-30 ${typeStyles[type]} ${!isOpen ? 'rounded-l-xl' : ''} `}
+                    className={`flex h-full w-full  min-w-20 rounded-xl md:rounded-tl-xl bg-current md:w-30 ${typeStyles[type]} ${!isOpen ? 'md:rounded-l-xl' : ''} `}
                 >
                     <p
-                        className={`my-auto flex min-h-12 w-full items-center justify-center p-1 text-center font-semibold text-white lg:text-lg`}
+                        className={`my-auto flex min-h-12 w-full items-center justify-center p-1 text-center font-semibold text-white md:text-lg`}
                     >
                         {type}
                     </p>
                 </div>
 
-                <p className="w-full overflow-x-scroll text-white lg:overflow-auto lg:pl-10">
+                <p className="w-full overflow-x-scroll hidden md:block text-white md:overflow-auto md:pl-10">
                     {URL ? URL : window.location.href}
                 </p>
             </div>
