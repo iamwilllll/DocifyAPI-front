@@ -1,23 +1,32 @@
 import { TextField, Button } from '@mui/material';
 import { useForm } from 'react-hook-form';
+import type { CreateSectionProps } from '../../../types';
+import { useCreateSection } from '../../../hooks/useCreateSection';
 
-type CreateSectionProps = {
-    sectionName: string;
-    sectionDescription: string;
+type CreateSectionFormProps = {
+    changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
 };
+export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormProps) {
+    const { register, handleSubmit, formState, reset } = useForm<CreateSectionProps>();
+    const { createSection } = useCreateSection();
 
-export function CreateSectionForm() {
-    const { register, handleSubmit, formState } = useForm<CreateSectionProps>();
+    const onSubmit = async (data: CreateSectionProps) => {
+        await createSection(data);
+        reset();
 
-    const onSubmit = (data: CreateSectionProps) => {
-        console.log(data);
+        const cleaner = setTimeout(() => {
+            changeModalVisibility((prev) => (prev ? false : true));
+            clearTimeout(cleaner);
+        }, 100);
     };
+
     return (
         <form
             className="flex size-150 flex-col items-center justify-center gap-3 rounded-xl bg-white p-5 text-black"
             onSubmit={handleSubmit(onSubmit)}
         >
             <h2 className="text-center text-3xl font-semibold">Create section </h2>
+
             <TextField
                 id="outlined-basic"
                 label="Name"
@@ -29,6 +38,7 @@ export function CreateSectionForm() {
                     minLength: { value: 8, message: 'Section name is too sort' },
                 })}
             />
+
             <TextField
                 id="outlined-basic"
                 label="Description"
@@ -41,8 +51,9 @@ export function CreateSectionForm() {
                 })}
             />
 
-            <Button variant="contained" type="submit" className="h-10 w-9/10"  >
-            Create section</Button>
+            <Button variant="contained" type="submit" className="h-10 w-9/10">
+                Create section
+            </Button>
         </form>
     );
 }

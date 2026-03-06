@@ -1,16 +1,17 @@
 import { api } from '../config';
 import { useLoading, useSectionStore } from '../context';
-import type { createSectionProps } from '../types';
+import type { CreateSectionProps } from '../types';
 
 export function useCreateSection() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const createSection = async ({ sectionName, sectionDescription }: createSectionProps) => {
+    const createSection = async ({ sectionName, sectionDescription }: CreateSectionProps) => {
         try {
             setIsLoading(true);
             await api.post('/sections', { sectionName, sectionDescription });
-            setSections(await api.get('/sections'));
+            const res = await api.get('/sections');
+            setSections(res.data.sections);
         } catch (err) {
             console.log(err);
         } finally {

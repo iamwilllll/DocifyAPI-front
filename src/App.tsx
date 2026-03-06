@@ -20,14 +20,14 @@ export default function App() {
                 <button
                     className="fixed right-10 bottom-10 rounded-2xl bg-white px-5 py-2.5 text-black shadow-[0_0_15px_#ffffff6a] duration-300 hover:scale-105 hover:shadow-[0_0_25px_#ffffff6a]"
                     title="new section"
-                    onClick={()=>setIsModalVisible(prev=>prev?false:true)}
+                    onClick={() => setIsModalVisible((prev) => (prev ? false : true))}
                 >
                     New section
                 </button>
 
-                            <Modal changeModalVisibility={setIsModalVisible} isModalVisible={isModalVisible}>
-                                <CreateSectionForm />
-                            </Modal>
+                <Modal changeModalVisibility={setIsModalVisible} isModalVisible={isModalVisible}>
+                    <CreateSectionForm changeModalVisibility={setIsModalVisible} />
+                </Modal>
 
                 <SectionContainer className="flex-1" />
                 <Footer />

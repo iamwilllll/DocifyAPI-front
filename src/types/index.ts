@@ -12,7 +12,7 @@ export type ApiEndpointItemProps = {
     description?: ReactNode;
 };
 
-export type createSectionProps = {
+export type CreateSectionProps = {
     sectionName: string;
     sectionDescription: string;
 };

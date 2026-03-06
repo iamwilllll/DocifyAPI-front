@@ -10,7 +10,7 @@ type ModalProps = {
 export function Modal({ className = '', children, isModalVisible, changeModalVisibility }: ModalProps) {
     return (
         <div
-            className={`fixed inset-0 items-center justify-center bg-modal ${isModalVisible ? 'flex' : 'hidden'}`}
+            className={`bg-modal fixed inset-0 items-center justify-center ${isModalVisible ? 'flex' : 'hidden'}`}
             onClick={() => changeModalVisibility(false)}
         >
             <div className={className} onClick={(e) => e.stopPropagation()}>

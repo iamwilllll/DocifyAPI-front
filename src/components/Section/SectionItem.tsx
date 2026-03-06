@@ -25,7 +25,7 @@ export default function SectionItem({ id, name, description, endpoints, itemsPer
 
     const handleEdit = () => {
         console.log('editing...', id);
-        
+
         setIsModalVisible(true);
     };
 
