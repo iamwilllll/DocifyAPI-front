@@ -4,47 +4,43 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 const typeStyles: Record<ApiEndpointItemProps['type'], string> = {
-    POST: 'text-post',
-    GET: 'text-get',
-    PUT: 'text-put',
-    DELETE: 'text-delete',
+    POST: 'text-green-400',
+    GET: 'text-blue-400',
+    PUT: 'text-yellow-400',
+    DELETE: 'text-red-400',
 };
 
-export function ApiEndpointItem({ className = '', type = 'POST', JsonSchema, URL, description }: ApiEndpointItemProps) {
+export function ApiEndpointItem({ className = '', type = 'POST', jsonSchema, URL, description }: ApiEndpointItemProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <div className={`mx-10 my-1 h-full min-h-12  rounded-xl border border-current ${typeStyles[type]} ${className} `}>
-            <div
+        <div className={`rounded-lg border border-gray-800 ${className}`}>
+            <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`flex h-full min-h-12 cursor-pointer items-center rounded-t-xl bg-current/20 ${typeStyles[type]} ${!isOpen ? 'rounded-xl' : ''}`}
+                className="flex w-full items-center gap-4 px-4 py-3 text-left transition hover:bg-white/5"
             >
-                <div
-                    className={`flex h-full w-full  min-w-20 rounded-xl md:rounded-tl-xl bg-current md:w-30 ${typeStyles[type]} ${!isOpen ? 'md:rounded-l-xl' : ''} `}
-                >
-                    <p
-                        className={`my-auto flex min-h-12 w-full items-center justify-center p-1 text-center font-semibold text-white md:text-lg`}
-                    >
-                        {type}
-                    </p>
-                </div>
+                <span className={`w-16 text-sm font-semibold ${typeStyles[type]}`}>{type}</span>
 
-                <p className="w-full overflow-x-scroll hidden md:block text-white md:overflow-auto md:pl-10">
-                    {URL ? URL : window.location.href}
-                </p>
-            </div>
+                <code className="flex-1 truncate text-sm text-gray-300">{URL ?? window.location.href}</code>
+            </button>
 
             {isOpen && (
-                <div className={`border border-current/30 p-5 text-black ${typeStyles[type]} ${isOpen ? 'rounded-b-xl' : ''}`}>
-                    {description && <p className="h-10 text-white">{description}</p>}
+                <div className="space-y-3 border-t border-gray-800 p-4">
+                    {description && <p className="text-sm text-gray-400">{description}</p>}
 
-                    <div className="overflow-x-auto rounded-xl border border-[#333] bg-[#1e1e1e] p-3.75 font-['Consolas','Monaco','Courier_New',monospace] leading-relaxed text-[#d4d4d4] shadow-[0_4px_10px_rgba(0,0,0,0.3)]">
-                        {JsonSchema && (
-                            <SyntaxHighlighter language="json" style={vscDarkPlus}>
-                                {JSON.stringify(JsonSchema, null, 2)}
-                            </SyntaxHighlighter>
-                        )}
-                    </div>
+                    {jsonSchema && (
+                        <SyntaxHighlighter
+                            language="json"
+                            style={vscDarkPlus}
+                            customStyle={{
+                                margin: 0,
+                                borderRadius: '8px',
+                                fontSize: '0.85rem',
+                            }}
+                        >
+                            {JSON.stringify(jsonSchema, null, 2)}
+                        </SyntaxHighlighter>
+                    )}
                 </div>
             )}
         </div>

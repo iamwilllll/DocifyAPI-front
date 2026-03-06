@@ -8,7 +8,7 @@ export type ApiEndpointItemProps = {
     className?: string;
     type: 'POST' | 'GET' | 'PUT' | 'DELETE';
     URL?: string;
-    JsonSchema?: JsonObject;
+    jsonSchema?: JsonObject;
     description?: ReactNode;
 };
 
@@ -20,6 +20,6 @@ export type createSectionProps = {
 export type createEndpointProps = {
     type: 'POST' | 'GET' | 'PUT' | 'DELETE';
     URL?: string;
-    JsonSchema?: JsonObject;
+    jsonSchema?: JsonObject;
     description?: ReactNode;
 };

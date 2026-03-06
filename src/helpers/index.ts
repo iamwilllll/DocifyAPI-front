@@ -1,1 +1,1 @@
-export * from './chunkArray'
+export * from './chunkArray';

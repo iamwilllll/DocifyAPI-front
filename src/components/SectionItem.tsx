@@ -16,48 +16,56 @@ export default function SectionItem({ id, name, description, endpoints, itemsPer
     const [activeTab, setActiveTab] = useState(0);
 
     const groupedItems = useMemo(() => chunkArray(endpoints, itemsPerTab), [endpoints, itemsPerTab]);
+
     const safeActiveTab = activeTab < groupedItems.length ? activeTab : 0;
     const currentItems = groupedItems[safeActiveTab] ?? [];
 
     const handleToggle = () => setIsOpen((prev) => !prev);
-    const handleTabChange = (index: number) => setActiveTab(index);
 
     return (
-        <section id={id} className="my-2 w-full rounded-xl border">
-            <button
-                type="button"
-                onClick={handleToggle}
-                className={`flex w-full cursor-pointer items-center rounded-xl bg-current/20 text-left transition-colors hover:bg-current/30 ${isOpen ? 'rounded-b-none' : ''}`}
-            >
-                <h2
-                    title={name}
-                    className="m-1 w-full truncate rounded-xl bg-white px-5 py-2 text-center font-semibold text-black md:w-55"
+        <section id={id} className="my-4 w-full overflow-hidden rounded-xl border border-gray-800 bg-[#0f1117]">
+            <div className="flex items-center gap-2">
+                <button
+                    onClick={handleToggle}
+                    className={`flex flex-1 items-center transition ${isOpen ? 'rounded-t-xl' : 'rounded-xl'}`}
                 >
-                    {name}
-                </h2>
+                    <h2
+                        title={name}
+                        className="w-56 shrink-0 truncate rounded-tl-xl bg-white px-5 py-2 text-center font-semibold text-black"
+                    >
+                        {name}
+                    </h2>
 
-                <p className="hidden w-full justify-center overflow-x-auto text-white md:flex md:justify-start md:pl-10">
-                    {description}
-                </p>
-            </button>
+                    <p className="hidden flex-1 truncate pl-6 text-left text-sm text-gray-400 md:block">{description}</p>
+                </button>
+
+                <div className="flex gap-2 pr-3">
+                    <button className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20">
+                        Edit
+                    </button>
+
+                    <button className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20">
+                        Delete
+                    </button>
+                </div>
+            </div>
 
             {isOpen && (
-                <section className="border-t p-5 text-black">
+                <section className="border-t border-gray-800 bg-[#0c0e13] p-5">
                     {groupedItems.length > 1 && (
                         <nav>
-                            <ul className="mb-4 flex flex-wrap items-center justify-end gap-2">
+                            <ul className="mb-5 flex flex-wrap justify-end gap-2">
                                 {groupedItems.map((_, index) => (
                                     <li key={`tab-${id}-${index}`}>
                                         <button
-                                            type="button"
-                                            onClick={() => handleTabChange(index)}
-                                            className={`cursor-pointer rounded-lg border px-4 py-2 transition-all duration-200 hover:scale-105 ${
+                                            onClick={() => setActiveTab(index)}
+                                            className={`rounded-md px-3 py-1.5 text-sm transition ${
                                                 safeActiveTab === index
-                                                    ? 'bg-white text-black'
-                                                    : 'border-gray-600 text-gray-400 hover:text-white'
+                                                    ? 'bg-blue-600 text-white'
+                                                    : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
                                             }`}
                                         >
-                                            {`Tab ${index + 1}`}
+                                            Tab {index + 1}
                                         </button>
                                     </li>
                                 ))}
@@ -65,7 +73,7 @@ export default function SectionItem({ id, name, description, endpoints, itemsPer
                         </nav>
                     )}
 
-                    <section className="space-y-4">
+                    <section className="space-y-3">
                         {currentItems.map((endpoint) => (
                             <article key={endpoint.type + endpoint.description}>
                                 <ApiEndpointItem {...endpoint} />

@@ -1,2 +1,2 @@
 export * from './ApiEndpointItem';
-export  * from './SectionItem'
+export * from './SectionItem';
