@@ -1,11 +1,12 @@
 import { TextField, Button } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import type { CreateSectionProps } from '../../../types';
-import { useCreateSection } from '../../../hooks/useCreateSection';
+import { useCreateSection } from '../../../hooks';
 
 type CreateSectionFormProps = {
     changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
 };
+
 export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormProps) {
     const { register, handleSubmit, formState, reset } = useForm<CreateSectionProps>();
     const { createSection } = useCreateSection();

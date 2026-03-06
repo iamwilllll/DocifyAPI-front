@@ -5,6 +5,7 @@ type JsonValue = JsonPrimitive | JsonObject | JsonValue[];
 type JsonObject = { [key: string]: JsonValue };
 
 export type ApiEndpointItemProps = {
+    _id?: string;
     className?: string;
     type: 'POST' | 'GET' | 'PUT' | 'DELETE';
     URL?: string;

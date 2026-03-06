@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLoading } from './context';
-import { useGetSections } from './hooks/useGetSections';
+import { useGetSections } from './hooks';
 import { Header, Footer, SectionContainer } from './layout';
 import { CreateSectionForm, Modal } from './components';
 

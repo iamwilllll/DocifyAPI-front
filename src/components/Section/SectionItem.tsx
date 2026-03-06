@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import type { ApiEndpointItemProps } from '../../types';
 import { chunkArray } from '../../helpers';
 import { ApiEndpointItem, EditSectionForm, Modal } from '../index';
+import { useDeleteSection } from '../../hooks';
 
 type SectionElementProps = {
     id: string;
@@ -21,26 +22,25 @@ export default function SectionItem({ id, name, description, endpoints, itemsPer
     const safeActiveTab = activeTab < groupedItems.length ? activeTab : 0;
     const currentItems = groupedItems[safeActiveTab] ?? [];
 
+    const { deleteSection } = useDeleteSection();
     const handleToggle = () => setIsOpen((prev) => !prev);
 
-    const handleEdit = () => {
-        console.log('editing...', id);
-
-        setIsModalVisible(true);
-    };
+    const handleEdit = () => setIsModalVisible(true);
 
     const handleDelete = () => {
-        console.log('deleting...');
+        const sure = confirm('Are you sure you want to delete this section?');
+        if (!sure) return;
+        deleteSection(id);
     };
 
     return (
         <>
             <Modal changeModalVisibility={setIsModalVisible} isModalVisible={isModalVisible}>
-                <EditSectionForm />
+                <EditSectionForm changeModalVisibility={setIsModalVisible} id={id} />
             </Modal>
 
             <section id={id} className="my-4 w-full overflow-hidden rounded-xl border border-gray-800 bg-[#0f1117]">
-                <div className="flex h-15 items-center gap-2">
+                <article className="flex h-15 items-center gap-2">
                     <button
                         onClick={handleToggle}
                         className={`m-auto flex h-full min-w-0 flex-1 items-center transition ${isOpen ? 'rounded-t-xl' : 'rounded-xl'}`}
@@ -69,7 +69,7 @@ export default function SectionItem({ id, name, description, endpoints, itemsPer
                             Delete
                         </button>
                     </div>
-                </div>
+                </article>
 
                 {isOpen && (
                     <section className="border-t border-gray-800 bg-[#0c0e13] p-5">
@@ -96,7 +96,7 @@ export default function SectionItem({ id, name, description, endpoints, itemsPer
 
                         <section className="space-y-3">
                             {currentItems.map((endpoint) => (
-                                <article key={endpoint.type + endpoint.description}>
+                                <article key={endpoint._id}>
                                     <ApiEndpointItem {...endpoint} />
                                 </article>
                             ))}
