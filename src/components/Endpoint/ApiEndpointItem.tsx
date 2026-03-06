@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ApiEndpointItemProps } from '../types';
+import type { ApiEndpointItemProps } from '../../types';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 

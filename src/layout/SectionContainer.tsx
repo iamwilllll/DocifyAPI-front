@@ -1,4 +1,4 @@
-import SectionItem from '../components/SectionItem';
+import SectionItem from '../components/Section/SectionItem';
 import { useSectionStore } from '../context';
 
 type SectionContainerProps = {
