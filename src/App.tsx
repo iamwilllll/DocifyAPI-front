@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLoading, useIsDeveloperMode } from '@/context';
 import { useGetSections } from '@/hooks';
-import { Header, Footer, SectionContainer } from '@/layout';
+import { Header, SectionContainer } from '@/layout';
 import { handleError } from '@/errors';
 import { api } from '@/config';
 
@@ -36,7 +36,6 @@ export default function App() {
             <section className="flex h-full flex-col px-10 py-10 text-white">
                 <Header />
                 <SectionContainer className="flex-1" />
-                <Footer />
             </section>
         </>
     );
