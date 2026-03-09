@@ -2,47 +2,101 @@ import { useState } from 'react';
 import type { ApiEndpointItemProps } from '../../types';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { Modal, DeleteSectionForm, EditEndpointForm } from '../index';
+import { useDeleteEndpoint } from '../../hooks/useDeleteEndpoint';
 
-const typeStyles: Record<ApiEndpointItemProps['type'], string> = {
+const MethodStyles: Record<ApiEndpointItemProps['method'], string> = {
     POST: 'text-green-400',
     GET: 'text-blue-400',
     PUT: 'text-yellow-400',
     DELETE: 'text-red-400',
+    PATCH: 'text-orange-400',
 };
 
-export function ApiEndpointItem({ className = '', type = 'POST', jsonSchema, URL, description }: ApiEndpointItemProps) {
+export function ApiEndpointItem({
+    className = '',
+    method = 'POST',
+    jsonSchema,
+    URL,
+    description,
+    _id,
+    sectionId = '',
+}: ApiEndpointItemProps) {
     const [isOpen, setIsOpen] = useState(false);
+    const [isEditModalVisible, setIsEditModalVisible] = useState(false);
+    const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
+
+    const { deleteEndpoint } = useDeleteEndpoint();
+    const handleEdit = () => setIsEditModalVisible(true);
+    const handleDelete = () => setIsDeleteModalVisible(true);
+    const confirmDelete = () => {
+        deleteEndpoint(_id, sectionId);
+        setIsDeleteModalVisible(false);
+    };
 
     return (
-        <div className={`rounded-lg border border-gray-800 ${className}`}>
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="flex w-full items-center gap-4 px-4 py-3 text-left transition hover:bg-white/5"
-            >
-                <span className={`w-16 text-sm font-semibold ${typeStyles[type]}`}>{type}</span>
+        <>
+            <Modal changeModalVisibility={setIsEditModalVisible} isModalVisible={isEditModalVisible}>
+                <h2 className="text-lg font-bold">Edit Endpoint</h2>
+                <EditEndpointForm
+                    changeModalVisibility={setIsEditModalVisible}
+                    endpoint={{ method, URL, description, jsonSchema, _id }}
+                    sectionId={sectionId}
+                />
+            </Modal>
 
-                <code className="flex-1 truncate text-sm text-gray-300">{URL ?? window.location.href}</code>
-            </button>
+            <Modal changeModalVisibility={setIsDeleteModalVisible} isModalVisible={isDeleteModalVisible}>
+                <DeleteSectionForm onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
+            </Modal>
 
-            {isOpen && (
-                <div className="space-y-3 border-t border-gray-800 p-4">
-                    {description && <p className="text-sm text-gray-400">{description}</p>}
+            <article className={`rounded-lg border border-gray-800 ${className}`} id={_id}>
+                <header className="flex items-center">
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="flex flex-1 items-center gap-4 px-4 py-3 text-left transition hover:bg-white/5"
+                    >
+                        <strong className={`w-16 text-sm ${MethodStyles[method]}`}>{method}</strong>
 
-                    {jsonSchema && (
-                        <SyntaxHighlighter
-                            language="json"
-                            style={vscDarkPlus}
-                            customStyle={{
-                                margin: 0,
-                                borderRadius: '8px',
-                                fontSize: '0.85rem',
-                            }}
+                        <code className="flex-1 truncate text-sm text-gray-300">{URL ?? window.location.href}</code>
+                    </button>
+
+                    <nav className="flex shrink-0 items-center gap-2 pr-4">
+                        <button
+                            onClick={handleEdit}
+                            className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
                         >
-                            {JSON.stringify(jsonSchema, null, 2)}
-                        </SyntaxHighlighter>
-                    )}
-                </div>
-            )}
-        </div>
+                            Edit
+                        </button>
+
+                        <button
+                            onClick={handleDelete}
+                            className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
+                        >
+                            Delete
+                        </button>
+                    </nav>
+                </header>
+
+                {isOpen && (
+                    <section className="space-y-3 border-t border-gray-800 p-4">
+                        {description && <p className="text-sm text-gray-400">{description}</p>}
+
+                        {jsonSchema && (
+                            <SyntaxHighlighter
+                                language="json"
+                                style={vscDarkPlus}
+                                customStyle={{
+                                    margin: 0,
+                                    borderRadius: '8px',
+                                    fontSize: '0.85rem',
+                                }}
+                            >
+                                {JSON.stringify(jsonSchema, null, 2)}
+                            </SyntaxHighlighter>
+                        )}
+                    </section>
+                )}
+            </article>
+        </>
     );
 }
