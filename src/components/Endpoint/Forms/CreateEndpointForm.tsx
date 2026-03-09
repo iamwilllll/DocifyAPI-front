@@ -25,7 +25,6 @@ export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateE
     const onSubmit = async (data: ApiEndpointItemProps) => {
         let parsedJson;
         if (data.jsonSchema) parsedJson = JSON.parse(data.jsonSchema as string);
-        console.log({ ...data, _id: sectionId, jsonSchema: parsedJson });
         await createEndpoints({ ...data, _id: sectionId, jsonSchema: parsedJson });
         changeModalVisibility(false);
         reset();

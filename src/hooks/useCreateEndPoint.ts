@@ -13,7 +13,7 @@ export function useCreateEndpoint() {
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
-            console.log(err);
+            console.error(err);
         } finally {
             setIsLoading(false);
         }
