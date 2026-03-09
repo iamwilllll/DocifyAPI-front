@@ -10,7 +10,6 @@ export function useEditSection() {
         try {
             setIsLoading(true);
             await api.patch(`/sections/${id}`, data);
-            console.log(data);
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
