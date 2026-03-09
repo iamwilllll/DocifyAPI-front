@@ -8,15 +8,16 @@ import { api } from '@/config';
 export default function App() {
     const { isLoading, setIsLoading } = useLoading();
     const { changeDeveloperMode } = useIsDeveloperMode();
-    useGetSections();
+    const { fetchSections } = useGetSections();
 
     useEffect(() => {
         async function initApp() {
             try {
                 setIsLoading(true);
+                await fetchSections();
 
                 const res = await api.get('/config');
-                changeDeveloperMode(res.data.mode === 'production' ? false : true);
+                changeDeveloperMode(res.data.mode !== 'production');
             } catch (err) {
                 handleError(err);
             } finally {
@@ -25,8 +26,8 @@ export default function App() {
         }
 
         initApp();
-    }, [setIsLoading, changeDeveloperMode]);
-
+    }, [setIsLoading, changeDeveloperMode, fetchSections]);
+    
     return (
         <>
             <div className={`bg-modal fixed z-100 size-full items-center justify-center ${isLoading ? 'flex' : 'hidden'}`}>

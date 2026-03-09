@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { TextField, Button, IconButton } from '@mui/material';
 import { Controller, useForm } from 'react-hook-form';
 import type { CreatedSectionOptions } from '@/types';
-import { useEditSection } from '@/hooks';
+import { useEditSection, useGetSections } from '@/hooks';
 
 type EditSectionFormProps = {
     changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
@@ -9,13 +10,32 @@ type EditSectionFormProps = {
 };
 
 export function EditSectionForm({ changeModalVisibility, sectionId }: EditSectionFormProps) {
+    const { getSectionById } = useGetSections();
     const { editSection } = useEditSection();
+
     const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
-        defaultValues: { sectionName: '', sectionDescription: '' },
+        defaultValues: {
+            sectionName: '',
+            sectionDescription: '',
+        },
     });
 
-    const closeModal = () => changeModalVisibility(false);
+    useEffect(() => {
+        async function loadSection() {
+            const sectionData = await getSectionById({ sectionId });
 
+            if (sectionData) {
+                reset({
+                    sectionName: sectionData.sectionName,
+                    sectionDescription: sectionData.sectionDescription,
+                });
+            }
+        }
+
+        loadSection();
+    }, [getSectionById, sectionId, reset]);
+
+    const closeModal = () => changeModalVisibility(false);
     const onSubmit = async (updatedSectionData: CreatedSectionOptions) => {
         await editSection({ sectionId: sectionId, updatedSectionData });
         changeModalVisibility(false);
