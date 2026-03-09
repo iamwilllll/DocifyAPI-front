@@ -4,6 +4,7 @@ import { useGetSections } from '@/hooks';
 import { Header, SectionContainer } from '@/layout';
 import { handleError } from '@/errors';
 import axios from 'axios';
+import { developmentUrl, isDevMode } from '@/config';
 
 export default function App() {
     const { isLoading, setIsLoading } = useLoading();
@@ -16,7 +17,7 @@ export default function App() {
                 setIsLoading(true);
                 await fetchSections();
 
-                const res = await axios.get('/configuration_documentation_csm');
+                const res = await axios.get(`${isDevMode ? developmentUrl : ''}/configuration_documentation_csm`);
                 changeDeveloperMode(res.data.mode !== 'production');
             } catch (err) {
                 handleError(err);
@@ -24,7 +25,6 @@ export default function App() {
                 setIsLoading(false);
             }
         }
-
         initApp();
     }, [setIsLoading, changeDeveloperMode, fetchSections]);
 
