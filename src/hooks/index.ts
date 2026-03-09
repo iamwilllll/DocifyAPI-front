@@ -1,6 +1,8 @@
-export * from './useCreateSection';
-export * from './useDeleteSection';
-export * from './useGetSections';
-export * from './useEditSection';
-export * from './useDeleteEndpoint';
-export * from './useEditEndpoint';
+export * from './section/useCreateSection';
+export * from './section/useDeleteSection';
+export * from './section/useGetSections';
+export * from './section/useEditSection';
+
+export * from './endpoint/useCreateEndpoint';
+export * from './endpoint/useDeleteEndpoint';
+export * from './endpoint/useEditEndpoint';

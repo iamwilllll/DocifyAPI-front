@@ -1,15 +1,15 @@
-import { api } from '../config';
-import { useLoading, useSectionStore } from '../context';
-import type { ApiEndpointItemProps } from '../types';
+import { api } from '@/config';
+import { useLoading, useSectionStore } from '@/context';
+import type { CreateEndpointOptions } from '@/types';
 
 export function useCreateEndpoint() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const createEndpoints = async ({ _id, method, URL, jsonSchema, description }: ApiEndpointItemProps) => {
+    const createEndpoints = async ({ sectionId, method, URL, jsonSchema, description }: CreateEndpointOptions) => {
         try {
             setIsLoading(true);
-            await api.post(`/sections/${_id}/endpoints`, { method, URL, jsonSchema, description });
+            await api.post(`/sections/${sectionId}/endpoints`, { method, URL, jsonSchema, description });
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {

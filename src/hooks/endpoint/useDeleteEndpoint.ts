@@ -1,11 +1,12 @@
-import { api } from '../config';
-import { useLoading, useSectionStore } from '../context';
+import { api } from '@/config';
+import { useLoading, useSectionStore } from '@/context';
+import type { DeleteEndpointOptions } from '@/types';
 
 export function useDeleteEndpoint() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const deleteEndpoint = async (endpointId: string, sectionId: string) => {
+    const deleteEndpoint = async ({ sectionId, endpointId }: DeleteEndpointOptions) => {
         try {
             setIsLoading(true);
             await api.delete(`/sections/${sectionId}/endpoints/${endpointId}`);

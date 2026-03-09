@@ -1,15 +1,15 @@
-import { api } from '../config';
-import { useLoading, useSectionStore } from '../context';
-import type { CreateSectionProps } from '../types';
+import { api } from '@/config';
+import { useLoading, useSectionStore } from '@/context';
+import type { UpdatedSectionOptions } from '@/types';
 
 export function useEditSection() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const editSection = async (id: string, data: CreateSectionProps) => {
+    const editSection = async ({ sectionId, updatedSectionData }: UpdatedSectionOptions) => {
         try {
             setIsLoading(true);
-            await api.patch(`/sections/${id}`, data);
+            await api.patch(`/sections/${sectionId}`, updatedSectionData);
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {

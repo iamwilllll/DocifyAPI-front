@@ -1,14 +1,15 @@
-import { api } from '../config';
-import { useLoading, useSectionStore } from '../context';
+import { api } from '@/config';
+import { useLoading, useSectionStore } from '@/context';
+import type { DeleteSectionOptions } from '@/types';
 
 export function useDeleteSection() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const deleteSection = async (id: string) => {
+    const deleteSection = async ({ sectionId }: DeleteSectionOptions) => {
         try {
             setIsLoading(true);
-            await api.delete(`/sections/${id}`);
+            await api.delete(`/sections/${sectionId}`);
 
             const res = await api.get('/sections');
             setSections(res.data.sections);
