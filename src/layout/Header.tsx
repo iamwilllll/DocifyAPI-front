@@ -1,8 +1,10 @@
-import { CreateSectionForm, Modal } from '../components';
 import { useState } from 'react';
+import { CreateSectionForm, Modal } from '@/components';
+import { useIsDeveloperMode } from '@/context';
 
 export function Header() {
     const [isModalVisible, setIsModalVisible] = useState(false);
+    const { isDeveloperMode } = useIsDeveloperMode();
 
     return (
         <>
@@ -15,13 +17,15 @@ export function Header() {
                     Auth API REST Documentation
                 </h1>
 
-                <button
-                    className="h-10 w-30 rounded-lg border border-white/40 bg-white/10 px-3 py-1.5 text-sm text-white transition duration-300 hover:scale-105 hover:bg-white/20"
-                    title="new section"
-                    onClick={() => setIsModalVisible((prev) => (prev ? false : true))}
-                >
-                    New section
-                </button>
+                {isDeveloperMode && (
+                    <button
+                        className="h-10 w-30 rounded-lg border border-white/40 bg-white/10 px-3 py-1.5 text-sm text-white transition duration-300 hover:scale-105 hover:bg-white/20"
+                        title="new section"
+                        onClick={() => setIsModalVisible((prev) => (prev ? false : true))}
+                    >
+                        New section
+                    </button>
+                )}
             </header>
         </>
     );
