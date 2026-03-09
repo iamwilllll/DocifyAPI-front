@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { Modal, CreateEndpointForm } from '@/components';
+import { useState } from 'react';
 
 type CreateEndpointProps = {
     sectionId: string;

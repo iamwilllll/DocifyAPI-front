@@ -1,3 +1,4 @@
+import { useIsDeveloperMode } from '@/context';
 type SectionHeaderProps = {
     handleToggle: () => void;
     handleEdit: () => void;
@@ -8,6 +9,7 @@ type SectionHeaderProps = {
 };
 
 export function SectionHeader({ handleToggle, isOpen, name, description, handleEdit, handleDelete }: SectionHeaderProps) {
+    const { isDeveloperMode } = useIsDeveloperMode();
     return (
         <article className="flex h-15 items-center gap-2">
             <button
@@ -23,21 +25,25 @@ export function SectionHeader({ handleToggle, isOpen, name, description, handleE
                 <p className="hidden flex-1 truncate pl-6 text-left text-sm text-gray-400 md:block">{description}</p>
             </button>
 
-            <div className="flex gap-2 pr-5">
-                <button
-                    onClick={handleEdit}
-                    className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
-                >
-                    Edit
-                </button>
+            {}
 
-                <button
-                    onClick={handleDelete}
-                    className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
-                >
-                    Delete
-                </button>
-            </div>
+            {isDeveloperMode && (
+                <div className="flex gap-2 pr-5">
+                    <button
+                        onClick={handleEdit}
+                        className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        onClick={handleDelete}
+                        className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
+                    >
+                        Delete
+                    </button>
+                </div>
+            )}
         </article>
     );
 }

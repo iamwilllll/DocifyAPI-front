@@ -4,16 +4,6 @@ type JsonPrimitive = string | number | boolean | null;
 type JsonValue = JsonPrimitive | JsonObject | JsonValue[];
 export type JsonObject = { [key: string]: JsonValue };
 
-export type ApiEndpointItemProps = {
-    _id: string;
-    sectionId?: string;
-    className?: string;
-    method: 'POST' | 'GET' | 'PUT' | 'DELETE' | 'PATCH';
-    URL: string;
-    jsonSchema?: JsonObject | string;
-    description?: ReactNode;
-};
-
 export type CreatedSectionOptions = {
     sectionName: string;
     sectionDescription: string;
@@ -29,7 +19,7 @@ export type DeleteSectionOptions = {
 };
 
 export type EndpointOptions = {
-    endpointId: string;
+    _id: string;
     method: 'POST' | 'GET' | 'PUT' | 'DELETE' | 'PATCH';
     URL: string;
     jsonSchema?: JsonObject | string;

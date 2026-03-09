@@ -3,7 +3,7 @@ import type { EndpointOptions } from '@/types';
 import { chunkArray } from '@/helpers';
 import { EndpointItems, EditSectionForm, Modal, DeleteSectionForm, CreateEndpoint, SectionHeader } from '@/components';
 import { useDeleteSection } from '@/hooks';
-
+import { useIsDeveloperMode } from '@/context';
 type SectionElementProps = {
     sectionId: string;
     name: string;
@@ -19,6 +19,7 @@ export function SectionItem({ sectionId, name, description, endpoints, itemsPerT
     const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
 
     const { deleteSection } = useDeleteSection();
+    const { isDeveloperMode } = useIsDeveloperMode();
 
     const groupedItems = useMemo(() => chunkArray(endpoints, itemsPerTab), [endpoints, itemsPerTab]);
     const safeActiveTab = activeTab < groupedItems.length ? activeTab : 0;
@@ -83,7 +84,7 @@ export function SectionItem({ sectionId, name, description, endpoints, itemsPerT
                                     </article>
                                 ))}
 
-                                <CreateEndpoint sectionId={sectionId} />
+                                {isDeveloperMode && <CreateEndpoint sectionId={sectionId} />}
                             </div>
                         </div>
                     </section>

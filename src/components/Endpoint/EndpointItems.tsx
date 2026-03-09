@@ -4,6 +4,7 @@ import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { Modal, DeleteSectionForm, EditEndpointForm } from '@/components';
 import type { JsonObject } from '@/types';
 import { useDeleteEndpoint } from '@/hooks';
+import { useIsDeveloperMode } from '@/context';
 
 type EndpointItemsProps = {
     className?: string;
@@ -33,7 +34,7 @@ export function EndpointItems({
     sectionId,
 }: EndpointItemsProps) {
     const { deleteEndpoint } = useDeleteEndpoint();
-
+    const { isDeveloperMode } = useIsDeveloperMode();
     const [isOpen, setIsOpen] = useState(false);
     const [isEditModalVisible, setIsEditModalVisible] = useState(false);
     const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
@@ -52,7 +53,7 @@ export function EndpointItems({
 
                 <EditEndpointForm
                     changeModalVisibility={setIsEditModalVisible}
-                    endpoint={{ method, URL, description, jsonSchema, _id }}
+                    endpoint={{ method, URL, description, jsonSchema, _id: endpointId }}
                     sectionId={sectionId}
                 />
             </Modal>
@@ -61,7 +62,7 @@ export function EndpointItems({
                 <DeleteSectionForm onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
             </Modal>
 
-            <article className={`rounded-lg border border-gray-800 ${className}`} id={_id}>
+            <article className={`rounded-lg border border-gray-800 ${className}`}>
                 <header className="flex items-center">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
@@ -72,21 +73,23 @@ export function EndpointItems({
                         <code className="flex-1 truncate text-sm text-gray-300">{URL ?? window.location.href}</code>
                     </button>
 
-                    <nav className="flex shrink-0 items-center gap-2 pr-4">
-                        <button
-                            onClick={handleEdit}
-                            className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
-                        >
-                            Edit
-                        </button>
+                    {isDeveloperMode && (
+                        <aside className="flex shrink-0 items-center gap-2 pr-4">
+                            <button
+                                onClick={handleEdit}
+                                className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
+                            >
+                                Edit
+                            </button>
 
-                        <button
-                            onClick={handleDelete}
-                            className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
-                        >
-                            Delete
-                        </button>
-                    </nav>
+                            <button
+                                onClick={handleDelete}
+                                className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
+                            >
+                                Delete
+                            </button>
+                        </aside>
+                    )}
                 </header>
 
                 {isOpen && (

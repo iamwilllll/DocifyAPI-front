@@ -16,7 +16,7 @@ export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateE
             URL: '',
             description: '',
             jsonSchema: '',
-            endpointId: '',
+            _id: '',
             sectionId,
         },
     });
