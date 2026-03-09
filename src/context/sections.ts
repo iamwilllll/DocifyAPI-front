@@ -1,11 +1,11 @@
 import { create } from 'zustand';
-import type { ApiEndpointItemProps } from '../types';
+import type { EndpointOptions } from '../types';
 
 export interface Section {
     _id: string;
     sectionName: string;
     sectionDescription: string;
-    endpoints: ApiEndpointItemProps[];
+    endpoints: EndpointOptions[];
 }
 
 interface SectionState {
