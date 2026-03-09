@@ -3,7 +3,7 @@ import { useLoading, useIsDeveloperMode } from '@/context';
 import { useGetSections } from '@/hooks';
 import { Header, SectionContainer } from '@/layout';
 import { handleError } from '@/errors';
-import { api } from '@/config';
+import axios from 'axios';
 
 export default function App() {
     const { isLoading, setIsLoading } = useLoading();
@@ -16,7 +16,7 @@ export default function App() {
                 setIsLoading(true);
                 await fetchSections();
 
-                const res = await api.get('/config');
+                const res = await axios.get('/configuration_documentation_csm');
                 changeDeveloperMode(res.data.mode !== 'production');
             } catch (err) {
                 handleError(err);
@@ -27,7 +27,7 @@ export default function App() {
 
         initApp();
     }, [setIsLoading, changeDeveloperMode, fetchSections]);
-    
+
     return (
         <>
             <div className={`bg-modal fixed z-100 size-full items-center justify-center ${isLoading ? 'flex' : 'hidden'}`}>
