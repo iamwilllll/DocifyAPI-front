@@ -14,7 +14,7 @@ export function Header() {
 
             <header className="mb-4 flex flex-col justify-between gap-3 space-y-3 md:mb-5 md:flex-row md:items-center md:gap-0">
                 <h1 className="mb-0 text-center text-3xl font-bold tracking-wide uppercase md:text-4xl">
-                    Auth API REST Documentation
+                    API REST Documentation
                 </h1>
 
                 {isDeveloperMode && (
