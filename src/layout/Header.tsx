@@ -1,16 +1,28 @@
+import { CreateSectionForm, Modal } from '../components';
+import { useState } from 'react';
+
 export function Header() {
+    const [isModalVisible, setIsModalVisible] = useState(false);
+
     return (
-        <header className="mb-4 flex flex-col justify-between gap-3 space-y-3 md:mb-5 md:flex-row md:items-center md:gap-0">
-            <h1 className="mb-0 text-center text-3xl font-bold tracking-wide uppercase md:text-4xl">
-                Auth API REST Documentation
-            </h1>
-            <button
-                className="text-md text-center font-semibold break-all text-gray-300 underline md:text-xl"
-                onClick={async () => await navigator.clipboard.writeText(window.location.href)}
-                title="Copy URL"
-            >
-                {window.location.href}
-            </button>
-        </header>
+        <>
+            <Modal changeModalVisibility={setIsModalVisible} isModalVisible={isModalVisible}>
+                <CreateSectionForm changeModalVisibility={setIsModalVisible} />
+            </Modal>
+
+            <header className="mb-4 flex flex-col justify-between gap-3 space-y-3 md:mb-5 md:flex-row md:items-center md:gap-0">
+                <h1 className="mb-0 text-center text-3xl font-bold tracking-wide uppercase md:text-4xl">
+                    Auth API REST Documentation
+                </h1>
+
+                <button
+                    className="h-10 w-30 rounded-lg border border-white/40 bg-white/10 px-3 py-1.5 text-sm text-white transition duration-300 hover:scale-105 hover:bg-white/20"
+                    title="new section"
+                    onClick={() => setIsModalVisible((prev) => (prev ? false : true))}
+                >
+                    New section
+                </button>
+            </header>
+        </>
     );
 }
