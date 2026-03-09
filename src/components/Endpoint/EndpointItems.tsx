@@ -1,11 +1,21 @@
-import { useState } from 'react';
-import type { ApiEndpointItemProps } from '../../types';
+import { useState, type ReactNode } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Modal, DeleteSectionForm, EditEndpointForm } from '../index';
-import { useDeleteEndpoint } from '../../hooks/useDeleteEndpoint';
+import { Modal, DeleteSectionForm, EditEndpointForm } from '@/components';
+import type { JsonObject } from '@/types';
+import { useDeleteEndpoint } from '@/hooks';
 
-const MethodStyles: Record<ApiEndpointItemProps['method'], string> = {
+type EndpointItemsProps = {
+    className?: string;
+    endpointId: string;
+    sectionId: string;
+    method: 'POST' | 'GET' | 'PUT' | 'DELETE' | 'PATCH';
+    URL: string;
+    jsonSchema?: JsonObject | string;
+    description?: ReactNode;
+};
+
+const MethodStyles: Record<EndpointItemsProps['method'], string> = {
     POST: 'text-green-400',
     GET: 'text-blue-400',
     PUT: 'text-yellow-400',
@@ -13,24 +23,25 @@ const MethodStyles: Record<ApiEndpointItemProps['method'], string> = {
     PATCH: 'text-orange-400',
 };
 
-export function ApiEndpointItem({
+export function EndpointItems({
     className = '',
-    method = 'POST',
+    method,
     jsonSchema,
     URL,
     description,
-    _id,
-    sectionId = '',
-}: ApiEndpointItemProps) {
+    endpointId,
+    sectionId,
+}: EndpointItemsProps) {
+    const { deleteEndpoint } = useDeleteEndpoint();
+
     const [isOpen, setIsOpen] = useState(false);
     const [isEditModalVisible, setIsEditModalVisible] = useState(false);
     const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
 
-    const { deleteEndpoint } = useDeleteEndpoint();
     const handleEdit = () => setIsEditModalVisible(true);
     const handleDelete = () => setIsDeleteModalVisible(true);
     const confirmDelete = () => {
-        deleteEndpoint(_id, sectionId);
+        deleteEndpoint({ endpointId, sectionId });
         setIsDeleteModalVisible(false);
     };
 
@@ -38,6 +49,7 @@ export function ApiEndpointItem({
         <>
             <Modal changeModalVisibility={setIsEditModalVisible} isModalVisible={isEditModalVisible}>
                 <h2 className="text-lg font-bold">Edit Endpoint</h2>
+
                 <EditEndpointForm
                     changeModalVisibility={setIsEditModalVisible}
                     endpoint={{ method, URL, description, jsonSchema, _id }}

@@ -1,7 +1,7 @@
 import { TextField, Button, IconButton, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
-import type { ApiEndpointItemProps } from '../../../types';
-import { useCreateEndpoint } from '../../../hooks/useCreateEndPoint';
+import type { CreateEndpointOptions } from '@/types';
+import { useCreateEndpoint } from '@/hooks';
 
 type CreateEndpointFormProps = {
     changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
@@ -10,22 +10,25 @@ type CreateEndpointFormProps = {
 
 export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateEndpointFormProps) {
     const { createEndpoints } = useCreateEndpoint();
-    const { control, handleSubmit, formState, reset } = useForm<ApiEndpointItemProps>({
+    const { control, handleSubmit, formState, reset } = useForm<CreateEndpointOptions>({
         defaultValues: {
             method: 'GET',
             URL: '',
             description: '',
             jsonSchema: '',
-            _id: sectionId,
+            endpointId: '',
+            sectionId,
         },
     });
 
     const closeModal = () => changeModalVisibility(false);
 
-    const onSubmit = async (data: ApiEndpointItemProps) => {
-        let parsedJson;
-        if (data.jsonSchema) parsedJson = JSON.parse(data.jsonSchema as string);
-        await createEndpoints({ ...data, _id: sectionId, jsonSchema: parsedJson });
+    const onSubmit = async (data: CreateEndpointOptions) => {
+        await createEndpoints({
+            ...data,
+            sectionId,
+            jsonSchema: data.jsonSchema ? JSON.parse(data.jsonSchema as string) : '',
+        });
         changeModalVisibility(false);
         reset();
     };

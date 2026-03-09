@@ -1,18 +1,17 @@
 import { TextField, Button, IconButton, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
-import type { ApiEndpointItemProps } from '../../../types';
-import { useEditEndpoint } from '../../../hooks/useEditEndpoint';
+import type { EndpointOptions } from '@/types';
+import { useEditEndpoint } from '@/hooks';
 
 type EditEndpointFormProps = {
     changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
-    endpoint: ApiEndpointItemProps;
+    endpoint: EndpointOptions;
     sectionId: string;
 };
 
 export function EditEndpointForm({ changeModalVisibility, endpoint, sectionId }: EditEndpointFormProps) {
     const { editEndpoint } = useEditEndpoint();
-
-    const { control, handleSubmit, formState, reset } = useForm<ApiEndpointItemProps>({
+    const { control, handleSubmit, formState, reset } = useForm<EndpointOptions>({
         defaultValues: {
             ...endpoint,
             jsonSchema: endpoint.jsonSchema ? JSON.stringify(endpoint.jsonSchema, null, 2) : '',
@@ -20,19 +19,13 @@ export function EditEndpointForm({ changeModalVisibility, endpoint, sectionId }:
     });
 
     const closeModal = () => changeModalVisibility(false);
-
-    const onSubmit = async (data: ApiEndpointItemProps) => {
-        let parsedJson;
-
-        if (data.jsonSchema) {
-            parsedJson = JSON.parse(data.jsonSchema as string);
-        }
-
-        await editEndpoint(sectionId, endpoint._id, {
-            ...data,
-            jsonSchema: parsedJson,
+    const onSubmit = async (data: EndpointOptions) => {
+        const parsedJson = JSON.parse(data.jsonSchema as string);
+        await editEndpoint({
+            endpointId: endpoint._id,
+            sectionId,
+            updatedEndpointData: { ...data, jsonSchema: parsedJson },
         });
-
         changeModalVisibility(false);
         reset();
     };

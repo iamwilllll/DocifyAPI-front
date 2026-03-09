@@ -1,31 +1,27 @@
 import { TextField, Button, IconButton } from '@mui/material';
 import { Controller, useForm } from 'react-hook-form';
-import type { CreateSectionProps } from '../../../types';
-import { useEditSection } from '../../../hooks';
+import type { CreatedSectionOptions } from '@/types';
+import { useEditSection } from '@/hooks';
 
 type EditSectionFormProps = {
     changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
-    id: string;
+    sectionId: string;
 };
 
-export function EditSectionForm({ changeModalVisibility, id }: EditSectionFormProps) {
-    const { control, handleSubmit, formState, reset } = useForm<CreateSectionProps>({
+export function EditSectionForm({ changeModalVisibility, sectionId }: EditSectionFormProps) {
+    const { editSection } = useEditSection();
+    const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
         defaultValues: { sectionName: '', sectionDescription: '' },
     });
 
-    const { editSection } = useEditSection();
-
     const closeModal = () => changeModalVisibility(false);
 
-    const onSubmit = async (data: CreateSectionProps) => {
-        await editSection(id, {
-            sectionName: data.sectionName,
-            sectionDescription: data.sectionDescription,
-        });
-
+    const onSubmit = async (updatedSectionData: CreatedSectionOptions) => {
+        await editSection({ sectionId: sectionId, updatedSectionData });
         changeModalVisibility(false);
         reset();
     };
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -44,10 +40,7 @@ export function EditSectionForm({ changeModalVisibility, id }: EditSectionFormPr
                 <Controller
                     name="sectionName"
                     control={control}
-                    rules={{
-                        required: 'Section name is required',
-                        minLength: { value: 8, message: 'Section name is too short' },
-                    }}
+                    rules={{ required: 'Section name is required' }}
                     render={({ field }) => (
                         <TextField
                             {...field}
@@ -63,10 +56,7 @@ export function EditSectionForm({ changeModalVisibility, id }: EditSectionFormPr
                 <Controller
                     name="sectionDescription"
                     control={control}
-                    rules={{
-                        required: 'Description is required',
-                        minLength: { value: 10, message: 'Description is too short' },
-                    }}
+                    rules={{ required: 'Description is required' }}
                     render={({ field }) => (
                         <TextField
                             {...field}

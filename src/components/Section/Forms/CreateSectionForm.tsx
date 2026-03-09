@@ -1,7 +1,7 @@
 import { TextField, Button, IconButton } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
-import type { CreateSectionProps } from '../../../types';
-import { useCreateSection } from '../../../hooks';
+import type { CreatedSectionOptions } from '@/types';
+import { useCreateSection } from '@/hooks';
 
 type CreateSectionFormProps = {
     changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
@@ -9,7 +9,7 @@ type CreateSectionFormProps = {
 
 export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormProps) {
     const { createSection } = useCreateSection();
-    const { control, handleSubmit, formState, reset } = useForm<CreateSectionProps>({
+    const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
         defaultValues: {
             sectionName: '',
             sectionDescription: '',
@@ -17,9 +17,8 @@ export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormPr
     });
 
     const closeModal = () => changeModalVisibility(false);
-
-    const onSubmit = async (data: CreateSectionProps) => {
-        await createSection(data);
+    const onSubmit = async (sectionData: CreatedSectionOptions) => {
+        await createSection(sectionData);
         changeModalVisibility(false);
         reset();
     };
@@ -63,7 +62,6 @@ export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormPr
                     control={control}
                     rules={{
                         required: 'Description is required',
-                        minLength: { value: 10, message: 'Description is too short' },
                     }}
                     render={({ field }) => (
                         <TextField
