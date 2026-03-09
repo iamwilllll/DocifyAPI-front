@@ -71,10 +71,7 @@ export function EditEndpointForm({ changeModalVisibility, endpoint, sectionId }:
                 <Controller
                     name="URL"
                     control={control}
-                    rules={{
-                        required: 'Endpoint URL is required',
-                        minLength: { value: 3, message: 'URL is too short' },
-                    }}
+                    rules={{ required: 'Endpoint URL is required' }}
                     render={({ field }) => (
                         <TextField
                             {...field}

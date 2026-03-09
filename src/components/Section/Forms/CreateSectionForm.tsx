@@ -41,10 +41,7 @@ export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormPr
                 <Controller
                     name="sectionName"
                     control={control}
-                    rules={{
-                        required: 'Section name is required',
-                        minLength: { value: 8, message: 'Section name is too short' },
-                    }}
+                    rules={{ required: 'Section name is required' }}
                     render={({ field }) => (
                         <TextField
                             {...field}

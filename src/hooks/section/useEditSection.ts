@@ -14,7 +14,7 @@ export function useEditSection() {
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
-          handleError(err);
+            handleError(err);
         } finally {
             setIsLoading(false);
         }

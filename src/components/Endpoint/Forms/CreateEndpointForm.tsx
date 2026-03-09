@@ -27,7 +27,7 @@ export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateE
         await createEndpoints({
             ...data,
             sectionId,
-            jsonSchema: data.jsonSchema ? JSON.parse(data.jsonSchema as string) : '',
+            jsonSchema: data.jsonSchema ? JSON.parse(data.jsonSchema as string) : {},
         });
         changeModalVisibility(false);
         reset();
@@ -74,10 +74,7 @@ export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateE
                 <Controller
                     name="URL"
                     control={control}
-                    rules={{
-                        required: 'Endpoint URL is required',
-                        minLength: { value: 3, message: 'URL is too short' },
-                    }}
+                    rules={{ required: 'Endpoint URL is required' }}
                     render={({ field }) => (
                         <TextField
                             {...field}
