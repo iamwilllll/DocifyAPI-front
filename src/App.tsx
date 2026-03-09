@@ -1,10 +1,31 @@
-import { useLoading } from './context';
-import { useGetSections } from './hooks';
-import { Header, Footer, SectionContainer } from './layout';
+import { useEffect } from 'react';
+import { useLoading, useIsDeveloperMode } from '@/context';
+import { useGetSections } from '@/hooks';
+import { Header, Footer, SectionContainer } from '@/layout';
+import { handleError } from '@/errors';
+import { api } from '@/config';
 
 export default function App() {
-    const { isLoading } = useLoading();
+    const { isLoading, setIsLoading } = useLoading();
+    const { changeDeveloperMode } = useIsDeveloperMode();
     useGetSections();
+
+    useEffect(() => {
+        async function initApp() {
+            try {
+                setIsLoading(true);
+
+                const res = await api.get('/config');
+                changeDeveloperMode(res.data.mode === 'production' ? false : true);
+            } catch (err) {
+                handleError(err);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+
+        initApp();
+    }, [setIsLoading, changeDeveloperMode]);
 
     return (
         <>
