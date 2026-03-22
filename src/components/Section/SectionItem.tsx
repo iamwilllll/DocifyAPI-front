@@ -12,7 +12,7 @@ type SectionElementProps = {
     itemsPerTab?: number;
 };
 
-export function SectionItem({ sectionId, name, description, endpoints, itemsPerTab = 5 }: SectionElementProps) {
+export function SectionItem({ sectionId, name, description, endpoints, itemsPerTab = 10 }: SectionElementProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [activeTab, setActiveTab] = useState(0);
     const [isEditModalVisible, setIsEditModalVisible] = useState(false);

@@ -4,5 +4,6 @@ import tailwind from '@tailwindcss/vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig({
+    base: './',
     plugins: [tailwind(), react(), tsconfigPaths()],
 });
