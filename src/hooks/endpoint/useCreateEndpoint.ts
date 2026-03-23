@@ -1,7 +1,7 @@
 import { api } from '@/config';
 import { useLoading, useSectionStore } from '@/context';
 import type { CreateEndpointOptions } from '@/types';
-import { handleError } from '@/errors';
+import { showError } from '@/errors';
 
 export function useCreateEndpoint() {
     const { setSections } = useSectionStore();
@@ -11,11 +11,13 @@ export function useCreateEndpoint() {
         try {
             setIsLoading(true);
 
-            await api.post(`/sections/${sectionId}/endpoints`, { method, URL, jsonSchema, description });
+            const parsedJsonSchema = jsonSchema ? JSON.parse(jsonSchema as string) : {};
+
+            await api.post(`/sections/${sectionId}/endpoints`, { method, URL, parsedJsonSchema, description });
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
-            handleError(err);
+            showError(err);
         } finally {
             setIsLoading(false);
         }

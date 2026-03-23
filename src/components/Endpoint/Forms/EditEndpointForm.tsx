@@ -20,11 +20,10 @@ export function EditEndpointForm({ changeModalVisibility, endpoint, sectionId }:
 
     const closeModal = () => changeModalVisibility(false);
     const onSubmit = async (data: EndpointOptions) => {
-        const parsedJson = JSON.parse(data.jsonSchema as string);
         await editEndpoint({
             endpointId: endpoint._id,
             sectionId,
-            updatedEndpointData: { ...data, jsonSchema: parsedJson },
+            updatedEndpointData: data,
         });
         changeModalVisibility(false);
         reset();

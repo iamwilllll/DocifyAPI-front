@@ -27,7 +27,7 @@ export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateE
         await createEndpoints({
             ...data,
             sectionId,
-            jsonSchema: data.jsonSchema ? JSON.parse(data.jsonSchema as string) : {},
+            jsonSchema: data.jsonSchema,
         });
         changeModalVisibility(false);
         reset();
