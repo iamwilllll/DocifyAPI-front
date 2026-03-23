@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { api } from '@/config';
 import { useLoading, useSectionStore } from '@/context';
-import { handleError } from '@/errors';
+import { showError } from '@/errors';
 
 export function useGetSections() {
     const { setSections } = useSectionStore();
@@ -13,7 +13,7 @@ export function useGetSections() {
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
-            handleError(err);
+            showError(err);
         } finally {
             setIsLoading(false);
         }
@@ -26,7 +26,7 @@ export function useGetSections() {
                 const res = await api.get(`/sections/${sectionId}`);
                 return res.data.section;
             } catch (err) {
-                handleError(err);
+                showError(err);
                 return null;
             } finally {
                 setIsLoading(false);

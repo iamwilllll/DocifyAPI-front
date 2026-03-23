@@ -1,7 +1,7 @@
 import { api } from '@/config';
 import { useLoading, useSectionStore } from '@/context';
 import type { CreatedSectionOptions } from '@/types';
-import { handleError } from '@/errors';
+import { showError } from '@/errors';
 
 export function useCreateSection() {
     const { setIsLoading } = useLoading();
@@ -15,7 +15,7 @@ export function useCreateSection() {
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
-            handleError(err);
+            showError(err);
         } finally {
             setIsLoading(false);
         }

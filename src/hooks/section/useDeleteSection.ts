@@ -1,7 +1,7 @@
 import { api } from '@/config';
 import { useLoading, useSectionStore } from '@/context';
 import type { DeleteSectionOptions } from '@/types';
-import { handleError } from '@/errors';
+import { showError } from '@/errors';
 
 export function useDeleteSection() {
     const { setSections } = useSectionStore();
@@ -15,7 +15,7 @@ export function useDeleteSection() {
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {
-            handleError(err);
+            showError(err);
         } finally {
             setIsLoading(false);
         }
