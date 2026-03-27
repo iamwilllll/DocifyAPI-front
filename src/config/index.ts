@@ -7,7 +7,7 @@ const res = await axios.get(`${isDevMode ? developmentUrl : ''}/configuration_do
 export const routePath = res.data.routePath;
 
 export const api = axios.create({
-    baseURL: `${isDevMode ? developmentUrl : ''}/${routePath}`,
+    baseURL: `/`,
     headers: {
         'Content-Type': 'application/json',
     },
