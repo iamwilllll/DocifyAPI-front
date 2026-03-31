@@ -40,3 +40,9 @@ export type DeleteEndpointOptions = {
     endpointId: string;
     sectionId: string;
 };
+
+export type ActiveFormType = {
+    component: React.ElementType;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    props?: any;
+} | null;
