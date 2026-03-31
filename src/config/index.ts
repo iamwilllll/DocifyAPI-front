@@ -1,14 +1,14 @@
 import axios from 'axios';
 
-export const developmentUrl = import.meta.env.VITE_DevelopmentUrl;
-export const isDevMode = import.meta.env.VITE_DevelopmentMode === 'development';
-let base = '';
+const developmentUrl = import.meta.env.VITE_DevelopmentUrl;
+const isDevMode = import.meta.env.VITE_DevelopmentMode === 'development';
 
-if (isDevMode) {
-    base = developmentUrl;
-}
+let base = '';
+if (isDevMode) base = developmentUrl;
 
 const res = await axios.get(`${base}/configuration_documentation_csm`);
-export const { routePath, mode } = res.data;
 
-export const api = axios.create({ baseURL: `${base}${routePath}/` });
+export const { routePath, mode, title } = res.data;
+const api = axios.create({ baseURL: `${base}${routePath}/` });
+
+export { developmentUrl, isDevMode, base, api };

@@ -4,8 +4,10 @@ import { useGetSections } from '@/hooks';
 import { Header, SectionContainer } from '@/layout';
 import { showError } from '@/errors';
 import axios from 'axios';
-import { developmentUrl, isDevMode } from '@/config';
+import { base, title } from '@/config';
 import { Alert } from '@mui/material';
+import { FormContainer } from '@/components';
+import { FormProvider } from '@/providers';
 
 export default function App() {
     const { isLoading, setIsLoading } = useLoading();
@@ -18,7 +20,7 @@ export default function App() {
             try {
                 setIsLoading(true);
                 await fetchSections();
-                const res = await axios.get(`${isDevMode ? developmentUrl : ''}/configuration_documentation_csm`);
+                const res = await axios.get(`${base}/configuration_documentation_csm`);
                 changeDeveloperMode(res.data.mode !== 'production');
             } catch (err) {
                 showError(err);
@@ -43,10 +45,19 @@ export default function App() {
                 ))}
             </div>
 
-            <section className="flex h-full flex-col px-10 py-10 text-white">
-                <Header />
-                <SectionContainer className="flex-1" />
-            </section>
+            <FormProvider>
+                <section className="mx-auto flex h-screen w-full max-w-450 flex-col p-5">
+                    <Header title={title} />
+
+                    <div className="flex flex-1 flex-col gap-5 overflow-hidden md:flex-row">
+                        <div className="border-border-section flex flex-col overflow-hidden rounded border lg:w-1/2">
+                            <SectionContainer className="flex-1 space-y-4 overflow-y-scroll p-5" />
+                        </div>
+
+                        <FormContainer />
+                    </div>
+                </section>
+            </FormProvider>
         </>
     );
 }

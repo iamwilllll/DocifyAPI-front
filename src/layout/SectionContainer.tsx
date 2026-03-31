@@ -10,6 +10,10 @@ export function SectionContainer({ className = '' }: SectionContainerProps) {
 
     return (
         <section className={className}>
+            {sections.length === 0 && (
+                <p className="text-secondary-text text-center">No sections available. Please add a new section.</p>
+            )}
+
             {sections.map((section, index) => (
                 <SectionItem
                     key={index}
