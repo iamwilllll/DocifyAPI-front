@@ -1,46 +1,52 @@
-import { TextField, Button, IconButton, MenuItem } from '@mui/material';
+import { TextField, Button, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import type { EndpointOptions } from '@/types';
-import { useEditEndpoint } from '@/hooks';
+import { useUpdateEndpoint, useGetEndpoint } from '@/hooks';
+import { useEffect } from 'react';
 
-type EditEndpointFormProps = {
-    changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
-    endpoint: EndpointOptions;
+type updateEndpointFormProps = {
+    endpointId: string;
     sectionId: string;
 };
 
-export function EditEndpointForm({ changeModalVisibility, endpoint, sectionId }: EditEndpointFormProps) {
-    const { editEndpoint } = useEditEndpoint();
+export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointFormProps) {
+    const { updateEndpoint } = useUpdateEndpoint();
+    const { getEndpointById } = useGetEndpoint();
+
     const { control, handleSubmit, formState, reset } = useForm<EndpointOptions>({
-        defaultValues: {
-            ...endpoint,
-            jsonSchema: endpoint.jsonSchema ? JSON.stringify(endpoint.jsonSchema, null, 2) : '',
-        },
+        defaultValues: { method: 'GET', URL: '', description: '', jsonSchema: '' },
     });
 
-    const closeModal = () => changeModalVisibility(false);
+    useEffect(() => {
+        async function loadSection() {
+            const endpointData = await getEndpointById({ sectionId, endpointId });
+
+            if (endpointData) {
+                reset({
+                    ...endpointData,
+                    jsonSchema: endpointData.jsonSchema ? JSON.stringify(endpointData.jsonSchema, null, 2) : '',
+                });
+            }
+        }
+
+        loadSection();
+    }, [getEndpointById, sectionId, endpointId, reset]);
+
     const onSubmit = async (data: EndpointOptions) => {
-        await editEndpoint({
-            endpointId: endpoint._id,
+        await updateEndpoint({
+            endpointId: endpointId,
             sectionId,
             updatedEndpointData: data,
         });
-        changeModalVisibility(false);
-        reset();
     };
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="relative flex w-162.5 max-w-[90vw] flex-col gap-8 rounded-3xl bg-white p-10 text-black shadow-2xl"
+            className="relative flex size-full flex-col gap-8 rounded bg-white p-10 text-black"
         >
-            <IconButton onClick={closeModal} className="absolute! top-5 right-5">
-                x
-            </IconButton>
-
             <div className="flex flex-col gap-2">
-                <h2 className="text-3xl font-semibold tracking-tight">Edit Endpoint</h2>
-
+                <h2 className="text-3xl font-semibold tracking-tight">Update Endpoint</h2>
                 <p className="text-sm text-gray-500">Update this endpoint configuration.</p>
             </div>
 

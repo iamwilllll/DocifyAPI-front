@@ -3,11 +3,11 @@ import { useLoading, useSectionStore } from '@/context';
 import type { UpdatedEndpointOptions } from '@/types';
 import { showError } from '@/errors';
 
-export function useEditEndpoint() {
+export function useUpdateEndpoint() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const editEndpoint = async ({ sectionId, endpointId, updatedEndpointData }: UpdatedEndpointOptions) => {
+    const updateEndpoint = async ({ sectionId, endpointId, updatedEndpointData }: UpdatedEndpointOptions) => {
         try {
             setIsLoading(true);
             const parsedJsonSchema = updatedEndpointData.jsonSchema ? JSON.parse(updatedEndpointData.jsonSchema as string) : {};
@@ -25,5 +25,5 @@ export function useEditEndpoint() {
         }
     };
 
-    return { editEndpoint };
+    return { updateEndpoint };
 }

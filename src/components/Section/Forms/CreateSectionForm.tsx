@@ -1,37 +1,24 @@
-import { TextField, Button, IconButton } from '@mui/material';
+import { TextField, Button } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import type { CreatedSectionOptions } from '@/types';
 import { useCreateSection } from '@/hooks';
 
-type CreateSectionFormProps = {
-    changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
-};
-
-export function CreateSectionForm({ changeModalVisibility }: CreateSectionFormProps) {
+export function CreateSectionForm() {
     const { createSection } = useCreateSection();
     const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
-        defaultValues: {
-            sectionName: '',
-            sectionDescription: '',
-        },
+        defaultValues: { sectionName: '', sectionDescription: '' },
     });
 
-    const closeModal = () => changeModalVisibility(false);
     const onSubmit = async (sectionData: CreatedSectionOptions) => {
         await createSection(sectionData);
-        changeModalVisibility(false);
         reset();
     };
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="relative flex w-162.5 max-w-[90vw] flex-col gap-8 rounded-3xl bg-white p-10 text-black shadow-2xl"
+            className="relative flex size-full flex-col gap-8 rounded bg-white p-10 text-black"
         >
-            <IconButton onClick={closeModal} className="absolute! top-5 right-5">
-                x
-            </IconButton>
-
             <div className="flex flex-col gap-2">
                 <h2 className="text-3xl font-semibold tracking-tight">Create Section</h2>
                 <p className="text-sm text-gray-500">Organize your API endpoints by grouping them into sections.</p>

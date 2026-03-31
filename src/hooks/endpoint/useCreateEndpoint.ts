@@ -10,10 +10,15 @@ export function useCreateEndpoint() {
     const createEndpoints = async ({ sectionId, method, URL, jsonSchema, description }: CreateEndpointOptions) => {
         try {
             setIsLoading(true);
-
             const parsedJsonSchema = jsonSchema ? JSON.parse(jsonSchema as string) : {};
 
-            await api.post(`/sections/${sectionId}/endpoints`, { method, URL, parsedJsonSchema, description });
+            await api.post(`/sections/${sectionId}/endpoints`, {
+                method,
+                URL,
+                jsonSchema: parsedJsonSchema,
+                description,
+            });
+
             const res = await api.get('/sections');
             setSections(res.data.sections);
         } catch (err) {

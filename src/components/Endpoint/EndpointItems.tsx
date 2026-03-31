@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { Modal, DeleteSectionForm, EditEndpointForm } from '@/components';
+import { DeleteSectionForm, Modal, UpdateEndpointForm } from '@/components';
 import type { JsonObject } from '@/types';
 import { useDeleteEndpoint } from '@/hooks';
 import { useIsDeveloperMode } from '@/context';
+import { useFormContext } from '@/context';
 
 type EndpointItemsProps = {
     className?: string;
@@ -36,10 +37,11 @@ export function EndpointItems({
     const { deleteEndpoint } = useDeleteEndpoint();
     const { isDeveloperMode } = useIsDeveloperMode();
     const [isOpen, setIsOpen] = useState(false);
-    const [isEditModalVisible, setIsEditModalVisible] = useState(false);
     const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
 
-    const handleEdit = () => setIsEditModalVisible(true);
+    const { setActiveForm } = useFormContext();
+
+    const handleUpdate = () => setActiveForm({ component: UpdateEndpointForm, props: { sectionId, endpointId } });
     const handleDelete = () => setIsDeleteModalVisible(true);
     const confirmDelete = () => {
         deleteEndpoint({ endpointId, sectionId });
@@ -48,21 +50,11 @@ export function EndpointItems({
 
     return (
         <>
-            <Modal changeModalVisibility={setIsEditModalVisible} isModalVisible={isEditModalVisible}>
-                <h2 className="text-lg font-bold">Edit Endpoint</h2>
-
-                <EditEndpointForm
-                    changeModalVisibility={setIsEditModalVisible}
-                    endpoint={{ method, URL, description, jsonSchema, _id: endpointId }}
-                    sectionId={sectionId}
-                />
-            </Modal>
-
             <Modal changeModalVisibility={setIsDeleteModalVisible} isModalVisible={isDeleteModalVisible}>
                 <DeleteSectionForm onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
             </Modal>
 
-            <article className={`rounded-lg border border-gray-800 ${className}`}>
+            <article className={`border-border-section rounded border ${className}`}>
                 <header className="flex items-center">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
@@ -70,21 +62,21 @@ export function EndpointItems({
                     >
                         <strong className={`w-16 text-sm ${MethodStyles[method]}`}>{method}</strong>
 
-                        <code className="flex-1 truncate text-sm text-gray-300">{URL ?? window.location.href}</code>
+                        <code className="text-primary-text/70 flex-1 truncate text-sm">{URL ?? window.location.href}</code>
                     </button>
 
                     {isDeveloperMode && (
                         <aside className="flex shrink-0 items-center gap-2 pr-4">
                             <button
-                                onClick={handleEdit}
-                                className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
+                                onClick={handleUpdate}
+                                className="rounded border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-sm text-blue-400 transition hover:bg-blue-500/20"
                             >
-                                Edit
+                                Update
                             </button>
 
                             <button
                                 onClick={handleDelete}
-                                className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
+                                className="rounded border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20"
                             >
                                 Delete
                             </button>
@@ -93,8 +85,8 @@ export function EndpointItems({
                 </header>
 
                 {isOpen && (
-                    <section className="space-y-3 border-t border-gray-800 p-4">
-                        {description && <p className="text-sm text-gray-400">{description}</p>}
+                    <section className="border-border-section space-y-3 border-t p-4">
+                        {description && <p className="text-secondary-text text-sm">{description}</p>}
 
                         {jsonSchema && (
                             <SyntaxHighlighter

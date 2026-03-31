@@ -12,7 +12,7 @@ export function Modal({ className = '', children, isModalVisible, changeModalVis
         <>
             {isModalVisible && (
                 <div
-                    className={`bg-modal fixed inset-0 flex items-center justify-center`}
+                    className={`bg-modal fixed inset-0 z-10000 flex size-full items-center justify-center`}
                     onClick={() => changeModalVisibility(false)}
                 >
                     <div className={className} onClick={(e) => e.stopPropagation()}>

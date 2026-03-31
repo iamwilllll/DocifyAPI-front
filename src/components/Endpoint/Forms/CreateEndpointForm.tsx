@@ -1,14 +1,13 @@
-import { TextField, Button, IconButton, MenuItem } from '@mui/material';
+import { TextField, Button, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import type { CreateEndpointOptions } from '@/types';
 import { useCreateEndpoint } from '@/hooks';
 
 type CreateEndpointFormProps = {
-    changeModalVisibility: React.Dispatch<React.SetStateAction<boolean>>;
     sectionId: string;
 };
 
-export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateEndpointFormProps) {
+export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
     const { createEndpoints } = useCreateEndpoint();
     const { control, handleSubmit, formState, reset } = useForm<CreateEndpointOptions>({
         defaultValues: {
@@ -21,27 +20,20 @@ export function CreateEndpointForm({ changeModalVisibility, sectionId }: CreateE
         },
     });
 
-    const closeModal = () => changeModalVisibility(false);
-
     const onSubmit = async (data: CreateEndpointOptions) => {
         await createEndpoints({
             ...data,
             sectionId,
             jsonSchema: data.jsonSchema,
         });
-        changeModalVisibility(false);
         reset();
     };
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="relative flex w-162.5 max-w-[90vw] flex-col gap-8 rounded-3xl bg-white p-10 text-black shadow-2xl"
+            className="relative flex size-full flex-col gap-8 rounded bg-white p-10 text-black"
         >
-            <IconButton onClick={closeModal} className="absolute! top-5 right-5">
-                x
-            </IconButton>
-
             <div className="flex flex-col gap-2">
                 <h2 className="text-3xl font-semibold tracking-tight">Create Endpoint</h2>
 

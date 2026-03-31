@@ -3,11 +3,11 @@ import { useLoading, useSectionStore } from '@/context';
 import type { UpdatedSectionOptions } from '@/types';
 import { showError } from '@/errors';
 
-export function useEditSection() {
+export function useUpdateSection() {
     const { setSections } = useSectionStore();
     const { setIsLoading } = useLoading();
 
-    const editSection = async ({ sectionId, updatedSectionData }: UpdatedSectionOptions) => {
+    const updateSection = async ({ sectionId, updatedSectionData }: UpdatedSectionOptions) => {
         try {
             setIsLoading(true);
             await api.patch(`/sections/${sectionId}`, updatedSectionData);
@@ -20,5 +20,5 @@ export function useEditSection() {
         }
     };
 
-    return { editSection };
+    return { updateSection };
 }
