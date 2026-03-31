@@ -11,7 +11,7 @@ import { FormProvider } from '@/providers';
 
 export default function App() {
     const { isLoading, setIsLoading } = useLoading();
-    const { changeDeveloperMode } = useIsDeveloperMode();
+    const { isDeveloperMode, changeDeveloperMode } = useIsDeveloperMode();
     const { fetchSections } = useGetSections();
     const { alerts } = useAlertStore();
 
@@ -21,7 +21,7 @@ export default function App() {
                 setIsLoading(true);
                 await fetchSections();
                 const res = await axios.get(`${base}/configuration_documentation_csm`);
-                changeDeveloperMode(res.data.mode !== 'production');
+                changeDeveloperMode(res.data.mode === 'development');
             } catch (err) {
                 showError(err);
             } finally {
@@ -46,15 +46,17 @@ export default function App() {
             </div>
 
             <FormProvider>
-                <section className="mx-auto flex h-screen w-full max-w-450 flex-col p-5">
+                <section className="mx-auto flex w-full max-w-450 flex-col p-5 lg:h-screen">
                     <Header title={title} />
 
-                    <div className="flex flex-1 flex-col gap-5 overflow-hidden md:flex-row">
-                        <div className="border-primary-border flex flex-col overflow-hidden rounded border lg:w-1/2">
+                    <div className="flex flex-1 flex-col-reverse gap-5 overflow-hidden md:flex-row">
+                        <div
+                            className={`border-primary-border flex min-h-100 flex-col overflow-hidden rounded border ${isDeveloperMode ? 'w-1/2' : 'lg:w-full'}`}
+                        >
                             <SectionContainer className="flex-1 space-y-4 overflow-y-scroll p-5" />
                         </div>
 
-                        <FormContainer />
+                        <FormContainer className={`${isDeveloperMode ? 'flex w-1/2' : 'hidden'}`} />
                     </div>
                 </section>
             </FormProvider>

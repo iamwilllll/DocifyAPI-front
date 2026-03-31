@@ -15,7 +15,7 @@ export function SectionHeader({ handleToggle, isOpen, name, description, handleU
         <article className="flex h-15 items-center gap-2">
             <button
                 onClick={handleToggle}
-                className={`m-auto flex h-full min-w-0 flex-1 items-center transition ${isOpen ? 'rounded-b-none' : 'rounded'}`}
+                className={`bg-tertiary-bg m-auto flex h-full min-w-0 flex-1 items-center transition md:bg-transparent ${isOpen ? 'rounded-b-none' : 'rounded'}`}
             >
                 <div className="bg-tertiary-bg m-auto flex h-full w-56 items-center justify-center">
                     <h2 title={name} className="text-tertiary-text w-full shrink-0 truncate px-5 py-3 text-center font-semibold">
