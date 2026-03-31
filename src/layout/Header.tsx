@@ -18,7 +18,7 @@ export function Header({ title = 'API REST Documentation' }: HeaderProps) {
 
                 {isDeveloperMode && (
                     <button
-                        className="border-border-section bg-bg-section-header text-secondary-text lg:text-md hover:bg-bg-section-header /20 h-10 w-full rounded border px-3 py-1.5 text-sm font-semibold uppercase transition duration-300 hover:scale-105 md:w-30"
+                        className="border-primary-border bg-tertiary-bg text-tertiary-text lg:text-md hover:bg-tertiary-bg/80 h-10 w-full rounded border px-3 py-1.5 text-sm font-semibold uppercase transition duration-300 md:w-30"
                         title="new section"
                         onClick={() => setActiveForm({ component: CreateSectionForm })}
                     >

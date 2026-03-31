@@ -11,7 +11,7 @@ export function CreateEndpoint({ sectionId }: CreateEndpointProps) {
     return (
         <>
             <button
-                className="border-border-section bg-bg-section-header text-secondary-text h-10 w-full rounded font-semibold transition hover:scale-101"
+                className="border-primary-border bg-tertiary-bg text-tertiary-text hover:bg-tertiary-bg/80 h-10 w-full rounded font-semibold uppercase transition"
                 onClick={() => setActiveForm({ component: CreateEndpointForm, props: { sectionId } })}
             >
                 Create new endpoint

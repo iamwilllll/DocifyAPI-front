@@ -92,18 +92,30 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
                 <Controller
                     name="description"
                     control={control}
-                    render={({ field }) => <TextField {...field} label="Description" fullWidth multiline rows={4} />}
+                    render={({ field }) => <TextField {...field} label="Description" fullWidth multiline rows={3} />}
                 />
 
                 <Controller
                     name="jsonSchema"
                     control={control}
-                    render={({ field }) => <TextField {...field} label="JSON Schema" fullWidth multiline rows={4} />}
+                    render={({ field }) => <TextField {...field} label="JSON Schema" fullWidth multiline rows={3} />}
                 />
             </div>
 
             <div className="flex justify-end">
-                <Button variant="contained" type="submit" size="large" className="px-8">
+                <Button
+                    variant="contained"
+                    type="submit"
+                    size="large"
+                    sx={{
+                        backgroundColor: 'var(--tertiary-bg)',
+                        color: 'var(--tertiary-text)',
+                        px: 4,
+                        '&:hover': {
+                            backgroundColor: 'rgba(20, 83, 45, 0.8)',
+                        },
+                    }}
+                >
                     Save Changes
                 </Button>
             </div>

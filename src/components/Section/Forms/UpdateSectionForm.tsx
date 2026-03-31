@@ -80,7 +80,19 @@ export function UpdateSectionForm({ sectionId }: UpdateSectionFormProps) {
             </div>
 
             <div className="flex justify-end">
-                <Button variant="contained" type="submit" size="large" className="px-8">
+                <Button
+                    variant="contained"
+                    type="submit"
+                    size="large"
+                    sx={{
+                        backgroundColor: 'var(--tertiary-bg)',
+                        color: 'var(--tertiary-text)',
+                        px: 4,
+                        '&:hover': {
+                            backgroundColor: 'rgba(20, 83, 45, 0.8)',
+                        },
+                    }}
+                >
                     Update section
                 </Button>
             </div>

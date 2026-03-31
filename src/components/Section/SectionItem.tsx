@@ -41,7 +41,7 @@ export function SectionItem({ sectionId, name, description, endpoints, itemsPerT
                 <DeleteSectionForm sectionName={name} onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
             </Modal>
 
-            <section id={sectionId} className="border-border-section bg-bg-section my-4 w-full overflow-hidden rounded border">
+            <section id={sectionId} className="border-primary-border bg-primary-bg my-4 w-full overflow-hidden rounded border">
                 <SectionHeader
                     handleToggle={handleToggle}
                     isOpen={isOpen}
@@ -52,7 +52,7 @@ export function SectionItem({ sectionId, name, description, endpoints, itemsPerT
                 />
 
                 {isOpen && (
-                    <section className="border-border-section bg-bg-section border-t p-5">
+                    <section className="border-primary-border bg-primary-bg border-t p-5">
                         <div className="flex flex-col gap-6">
                             {groupedItems.length > 1 && (
                                 <nav className="flex items-center">

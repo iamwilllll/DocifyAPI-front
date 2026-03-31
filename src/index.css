@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
-/* :root {
+/* 
+:root {
     --post: #14532d;
     --put: #1e40af;
     --delete: #6b1a1a;
@@ -9,36 +10,50 @@
 
     --body: #080e1c;
     --modal: #000000a8;
-} */
+}
+
+*/
 
 :root {
     --post: #14532d;
+    --get: #4c1d95;
     --put: #1e40af;
     --delete: #6b1a1a;
-    --get: #4c1d95;
     --patch: #b45309;
 
     --body: #f3f3f3;
     --modal: #000000a8;
+
     --primary-text: #000000;
     --secondary-text: #0a0808;
+    --tertiary-text: #ffffff;
 
-    --border-section: #b4b4b4;
-    --bg-section: #ededed;
-    --bg-section-header: #d2d2d2;
+    --primary-border: #b4b4b4;
+
+    --primary-bg: #ededed;
+    --secondary-bg: #d2d2d2;
+    --tertiary-bg: #14532d;
 }
 
 @theme {
     --color-post: var(--post);
+    --color-get: var(--get);
     --color-put: var(--put);
     --color-delete: var(--delete);
-    --color-get: var(--get);
+    --color-patch: var(--patch);
+
     --color-modal: var(--modal);
+    --color-body: var(--body);
+
     --color-primary-text: var(--primary-text);
     --color-secondary-text: var(--secondary-text);
-    --color-border-section: var(--border-section);
-    --color-bg-section: var(--bg-section);
-    --color-bg-section-header: var(--bg-section-header);
+    --color-tertiary-text: var(--tertiary-text);
+
+    --color-primary-border: var(--primary-border);
+
+    --color-primary-bg: var(--primary-bg);
+    --color-secondary-bg: var(--secondary-bg);
+    --color-tertiary-bg: var(--tertiary-bg);
 }
 
 html,

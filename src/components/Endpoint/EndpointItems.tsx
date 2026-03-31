@@ -54,7 +54,7 @@ export function EndpointItems({
                 <DeleteSectionForm onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
             </Modal>
 
-            <article className={`border-border-section rounded border ${className}`}>
+            <article className={`border-primary-border rounded border bg-current/10 ${className} ${MethodStyles[method]}`}>
                 <header className="flex items-center">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
@@ -85,7 +85,7 @@ export function EndpointItems({
                 </header>
 
                 {isOpen && (
-                    <section className="border-border-section space-y-3 border-t p-4">
+                    <section className="border-primary-border space-y-3 border-t p-4">
                         {description && <p className="text-secondary-text text-sm">{description}</p>}
 
                         {jsonSchema && (

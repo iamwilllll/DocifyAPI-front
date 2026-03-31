@@ -50,7 +50,7 @@ export default function App() {
                     <Header title={title} />
 
                     <div className="flex flex-1 flex-col gap-5 overflow-hidden md:flex-row">
-                        <div className="border-border-section flex flex-col overflow-hidden rounded border lg:w-1/2">
+                        <div className="border-primary-border flex flex-col overflow-hidden rounded border lg:w-1/2">
                             <SectionContainer className="flex-1 space-y-4 overflow-y-scroll p-5" />
                         </div>
 

@@ -21,12 +21,16 @@ export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
     });
 
     const onSubmit = async (data: CreateEndpointOptions) => {
-        await createEndpoints({
-            ...data,
+        await createEndpoints({ ...data, sectionId });
+
+        reset({
+            method: 'GET',
+            URL: '',
+            description: '',
+            jsonSchema: '',
+            _id: '',
             sectionId,
-            jsonSchema: data.jsonSchema,
         });
-        reset();
     };
 
     return (
@@ -35,7 +39,7 @@ export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
             className="relative flex size-full flex-col gap-8 rounded bg-white p-10 text-black"
         >
             <div className="flex flex-col gap-2">
-                <h2 className="text-3xl font-semibold tracking-tight">Create Endpoint</h2>
+                <h2 className="text-3xl font-semibold">Create Endpoint</h2>
 
                 <p className="text-sm text-gray-500">Add a new endpoint to this section.</p>
             </div>
@@ -82,7 +86,7 @@ export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
                 <Controller
                     name="description"
                     control={control}
-                    render={({ field }) => <TextField {...field} label="Description" fullWidth multiline rows={4} />}
+                    render={({ field }) => <TextField {...field} label="Description" fullWidth multiline rows={3} />}
                 />
 
                 <Controller
@@ -95,14 +99,26 @@ export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
                             placeholder='{"name": "wilfryn"}'
                             fullWidth
                             multiline
-                            rows={4}
+                            rows={3}
                         />
                     )}
                 />
             </div>
 
             <div className="flex justify-end">
-                <Button variant="contained" type="submit" size="large" className="px-8">
+                <Button
+                    variant="contained"
+                    type="submit"
+                    size="large"
+                    sx={{
+                        backgroundColor: 'var(--tertiary-bg)',
+                        color: 'var(--tertiary-text)',
+                        px: 4,
+                        '&:hover': {
+                            backgroundColor: 'rgba(20, 83, 45, 0.8)',
+                        },
+                    }}
+                >
                     Create Endpoint
                 </Button>
             </div>
