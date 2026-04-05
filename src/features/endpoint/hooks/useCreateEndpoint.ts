@@ -1,7 +1,7 @@
-import { api } from '@/config';
-import { useLoading, useSectionStore } from '@/context';
-import type { CreateEndpointOptions } from '@/types';
-import { showError } from '@/errors';
+import { api } from '@/shared/config';
+import { useLoading, useSectionStore } from '@/shared/context';
+import { showError } from '@/shared/errors';
+import type { CreateEndpointOptions } from '@/features/endpoint/types';
 
 export function useCreateEndpoint() {
     const { setSections } = useSectionStore();

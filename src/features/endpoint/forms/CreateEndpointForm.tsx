@@ -1,44 +1,18 @@
 import { TextField, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
-import type { EndpointOptions } from '@/types';
-import { useUpdateEndpoint, useGetEndpoint } from '@/hooks';
-import { useEffect } from 'react';
-import { SubmitButton } from '@/components/Common/SubmitButton';
+import { SubmitButton } from '@/shared/components';
+import { useCreateEndpoint } from '@/features/endpoint/hooks';
+import type { CreateEndpointOptions } from '@/features/endpoint/types';
 
-type updateEndpointFormProps = {
-    endpointId: string;
-    sectionId: string;
-};
-
-export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointFormProps) {
-    const { updateEndpoint } = useUpdateEndpoint();
-    const { getEndpointById } = useGetEndpoint();
-
-    const { control, handleSubmit, formState, reset } = useForm<EndpointOptions>({
-        defaultValues: { method: 'GET', URL: '', description: '', jsonSchema: '' },
+export function CreateEndpointForm({ sectionId }: { sectionId: string }) {
+    const { createEndpoints } = useCreateEndpoint();
+    const { control, handleSubmit, formState, reset } = useForm<CreateEndpointOptions>({
+        defaultValues: { method: 'GET', URL: '', description: '', jsonSchema: '', _id: '', sectionId },
     });
 
-    useEffect(() => {
-        async function loadEndpoint() {
-            const endpointData = await getEndpointById({ sectionId, endpointId });
-
-            if (endpointData) {
-                reset({
-                    ...endpointData,
-                    jsonSchema: endpointData.jsonSchema ? JSON.stringify(endpointData.jsonSchema, null, 2) : '',
-                });
-            }
-        }
-
-        loadEndpoint();
-    }, [getEndpointById, sectionId, endpointId, reset]);
-
-    const onSubmit = async (data: EndpointOptions) => {
-        await updateEndpoint({
-            endpointId: endpointId,
-            sectionId,
-            updatedEndpointData: data,
-        });
+    const onSubmit = async (data: CreateEndpointOptions) => {
+        await createEndpoints({ ...data, sectionId });
+        reset({ method: 'GET', URL: '', description: '', jsonSchema: '', _id: '', sectionId });
     };
 
     return (
@@ -47,8 +21,9 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
             className="relative flex size-full flex-col gap-8 rounded bg-white p-10 text-black"
         >
             <div className="flex flex-col gap-2">
-                <h2 className="text-3xl font-semibold tracking-tight">Update Endpoint</h2>
-                <p className="text-sm text-gray-500">Update this endpoint configuration.</p>
+                <h2 className="text-3xl font-semibold">Create Endpoint</h2>
+
+                <p className="text-sm text-gray-500">Add a new endpoint to this section.</p>
             </div>
 
             <div className="flex flex-col gap-6">
@@ -68,8 +43,8 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
                             <MenuItem value="GET">GET</MenuItem>
                             <MenuItem value="POST">POST</MenuItem>
                             <MenuItem value="PUT">PUT</MenuItem>
-                            <MenuItem value="PATCH">PATCH</MenuItem>
                             <MenuItem value="DELETE">DELETE</MenuItem>
+                            <MenuItem value="PATCH"> PATCH</MenuItem>
                         </TextField>
                     )}
                 />
@@ -99,12 +74,21 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
                 <Controller
                     name="jsonSchema"
                     control={control}
-                    render={({ field }) => <TextField {...field} label="JSON Schema" fullWidth multiline rows={3} />}
+                    render={({ field }) => (
+                        <TextField
+                            {...field}
+                            label="JSON Schema"
+                            placeholder='{"name": "wilfryn"}'
+                            fullWidth
+                            multiline
+                            rows={3}
+                        />
+                    )}
                 />
             </div>
 
             <div className="flex justify-end">
-                <SubmitButton label="Save Changes" />
+                <SubmitButton label="Create Endpoint" />
             </div>
         </form>
     );

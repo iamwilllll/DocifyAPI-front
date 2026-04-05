@@ -1,20 +1,16 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { DeleteSectionForm, Modal, UpdateEndpointForm } from '@/components';
-import type { JsonObject } from '@/types';
-import { useDeleteEndpoint } from '@/hooks';
-import { useIsDeveloperMode } from '@/context';
-import { useFormContext } from '@/context';
+import { Modal } from '@/shared/components';
+import { useIsDeveloperMode, useFormContext } from '@/shared/context';
+import { UpdateEndpointForm, DeleteEndpointForm } from '@/features/endpoint/forms';
+import { useDeleteEndpoint } from '@/features/endpoint/hooks';
+import type { EndpointT } from '@/features/endpoint/types';
 
-type EndpointItemsProps = {
+type EndpointItemsProps = Omit<EndpointT, 'id'> & {
     className?: string;
     endpointId: string;
     sectionId: string;
-    method: 'POST' | 'GET' | 'PUT' | 'DELETE' | 'PATCH';
-    URL: string;
-    jsonSchema?: JsonObject | string;
-    description?: ReactNode;
 };
 
 const MethodStyles: Record<EndpointItemsProps['method'], string> = {
@@ -51,7 +47,7 @@ export function EndpointItems({
     return (
         <>
             <Modal changeModalVisibility={setIsDeleteModalVisible} isModalVisible={isDeleteModalVisible}>
-                <DeleteSectionForm onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
+                <DeleteEndpointForm onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
             </Modal>
 
             <article className={`border-primary-border rounded border bg-current/10 ${className} ${MethodStyles[method]}`}>

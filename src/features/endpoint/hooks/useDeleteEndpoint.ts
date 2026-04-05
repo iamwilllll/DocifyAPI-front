@@ -1,7 +1,7 @@
-import { api } from '@/config';
-import { useLoading, useSectionStore } from '@/context';
-import type { DeleteEndpointOptions } from '@/types';
-import { showError } from '@/errors';
+import { api } from '@/shared/config';
+import { useLoading, useSectionStore } from '@/shared/context';
+import { showError } from '@/shared/errors';
+import type { DeleteEndpointOptions } from '@/features/endpoint/types';
 
 export function useDeleteEndpoint() {
     const { setSections } = useSectionStore();
