@@ -1,11 +1,13 @@
-import { useLoading, useIsDeveloperMode, useAlertStore } from '@/context';
-import { useApp } from '@/hooks';
-import { Header, SectionContainer } from '@/layout';
-import { title } from '@/config';
 import { Alert } from '@mui/material';
-import { FormContainer } from '@/components';
-import { FormProvider } from '@/providers';
+import { useLoading, useIsDeveloperMode, useAlertStore } from '@/shared/context';
+import { useApp } from '@/shared/hooks';
+import { Header } from '@/shared/layout';
+import { title } from '@/shared/config';
+import { FormContainer } from '@/shared/components';
+import { FormProvider } from '@/core/providers';
 import { useEffect } from 'react';
+
+import { SectionContainer } from '@/features/section/components/SectionContainer';
 
 export default function App() {
     const { isLoading } = useLoading();

@@ -1,8 +1,8 @@
-import { useLoading, useIsDeveloperMode } from '@/context';
-import { useGetSections } from '@/hooks';
-import { showError } from '@/errors';
 import axios from 'axios';
-import { base } from '@/config';
+import { base } from '@/shared/config';
+import { useLoading, useIsDeveloperMode } from '@/shared/context';
+import { showError } from '@/shared/errors';
+import { useGetSections } from '@/features/section/hooks';
 
 export function useApp() {
     const { setIsLoading } = useLoading();

@@ -1,6 +1,6 @@
-import { CreateSectionForm } from '@/components';
-import { useFormContext, useIsDeveloperMode } from '@/context';
 import { useEffect } from 'react';
+import { useFormContext, useIsDeveloperMode } from '@/shared/context';
+import { CreateSectionForm } from '@/features/section/forms';
 
 export function Header({ title = 'API REST Documentation' }: { title?: string }) {
     const { setActiveForm } = useFormContext();
