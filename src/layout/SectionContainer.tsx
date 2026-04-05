@@ -1,11 +1,7 @@
 import { SectionItem } from '@/components';
 import { useSectionStore } from '@/context';
 
-type SectionContainerProps = {
-    className: string;
-};
-
-export function SectionContainer({ className = '' }: SectionContainerProps) {
+export function SectionContainer({ className = '' }: { className: string }) {
     const { sections } = useSectionStore();
 
     return (

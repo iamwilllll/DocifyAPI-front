@@ -1,9 +1,8 @@
 import { CreateSectionForm } from '@/components';
 import { useFormContext, useIsDeveloperMode } from '@/context';
 import { useEffect } from 'react';
-type HeaderProps = { title?: string };
 
-export function Header({ title = 'API REST Documentation' }: HeaderProps) {
+export function Header({ title = 'API REST Documentation' }: { title?: string }) {
     const { setActiveForm } = useFormContext();
     const { isDeveloperMode } = useIsDeveloperMode();
 
@@ -18,7 +17,7 @@ export function Header({ title = 'API REST Documentation' }: HeaderProps) {
 
                 {isDeveloperMode && (
                     <button
-                        className="border-primary-border bg-tertiary-bg text-tertiary-text lg:text-md hover:bg-tertiary-bg/80 h-10 w-full rounded border px-3 py-1.5 text-sm font-semibold uppercase transition duration-300 md:w-30"
+                        className="border-primary-border bg-tertiary-bg text-tertiary-text md:text-md hover:bg-tertiary-bg/80 h-10 w-full rounded border px-3 py-1.5 text-sm font-semibold uppercase transition duration-300 md:w-30"
                         title="new section"
                         onClick={() => setActiveForm({ component: CreateSectionForm })}
                     >

@@ -33,17 +33,17 @@ export default function App() {
             </div>
 
             <FormProvider>
-                <section className="mx-auto flex w-full max-w-450 flex-col p-5 lg:h-screen">
+                <section className="mx-auto flex w-full max-w-450 flex-col p-5 md:h-screen">
                     <Header title={title} />
 
                     <div className="flex flex-1 flex-col-reverse gap-5 overflow-hidden md:flex-row">
                         <div
-                            className={`border-primary-border flex min-h-100 flex-col overflow-hidden rounded border ${isDeveloperMode ? 'w-1/2' : 'lg:w-full'}`}
+                            className={`border-primary-border flex min-h-100 flex-col overflow-hidden rounded border ${isDeveloperMode ? 'md:w-1/2' : 'md:w-full'}`}
                         >
                             <SectionContainer className="flex-1 space-y-4 overflow-y-scroll p-5" />
                         </div>
 
-                        <FormContainer className={`${isDeveloperMode ? 'flex w-1/2' : 'hidden'}`} />
+                        <FormContainer className={`${isDeveloperMode ? 'flex md:w-1/2' : 'hidden'}`} />
                     </div>
                 </section>
             </FormProvider>
