@@ -1,35 +1,22 @@
-import { useEffect } from 'react';
 import { useLoading, useIsDeveloperMode, useAlertStore } from '@/context';
-import { useGetSections } from '@/hooks';
+import { useApp } from '@/hooks';
 import { Header, SectionContainer } from '@/layout';
-import { showError } from '@/errors';
-import axios from 'axios';
-import { base, title } from '@/config';
+import { title } from '@/config';
 import { Alert } from '@mui/material';
 import { FormContainer } from '@/components';
 import { FormProvider } from '@/providers';
+import { useEffect } from 'react';
 
 export default function App() {
-    const { isLoading, setIsLoading } = useLoading();
-    const { isDeveloperMode, changeDeveloperMode } = useIsDeveloperMode();
-    const { fetchSections } = useGetSections();
+    const { isLoading } = useLoading();
+    const { isDeveloperMode } = useIsDeveloperMode();
     const { alerts } = useAlertStore();
+    const { initApp } = useApp();
 
     useEffect(() => {
-        async function initApp() {
-            try {
-                setIsLoading(true);
-                await fetchSections();
-                const res = await axios.get(`${base}/configuration_documentation_csm`);
-                changeDeveloperMode(res.data.mode === 'development');
-            } catch (err) {
-                showError(err);
-            } finally {
-                setIsLoading(false);
-            }
-        }
         initApp();
-    }, [setIsLoading, changeDeveloperMode, fetchSections]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     return (
         <>

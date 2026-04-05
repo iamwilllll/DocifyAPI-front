@@ -11,7 +11,7 @@ export function useGetSections() {
         try {
             setIsLoading(true);
             const res = await api.get('/sections');
-            setSections(res.data.sections);
+            setSections(res.data.sections || []);
         } catch (err) {
             showError(err);
         } finally {
