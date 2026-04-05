@@ -1,36 +1,18 @@
-import { TextField, Button, MenuItem } from '@mui/material';
+import { TextField, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import type { CreateEndpointOptions } from '@/types';
 import { useCreateEndpoint } from '@/hooks';
+import { SubmitButton } from '@/components';
 
-type CreateEndpointFormProps = {
-    sectionId: string;
-};
-
-export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
+export function CreateEndpointForm({ sectionId }: { sectionId: string }) {
     const { createEndpoints } = useCreateEndpoint();
     const { control, handleSubmit, formState, reset } = useForm<CreateEndpointOptions>({
-        defaultValues: {
-            method: 'GET',
-            URL: '',
-            description: '',
-            jsonSchema: '',
-            _id: '',
-            sectionId,
-        },
+        defaultValues: { method: 'GET', URL: '', description: '', jsonSchema: '', _id: '', sectionId },
     });
 
     const onSubmit = async (data: CreateEndpointOptions) => {
         await createEndpoints({ ...data, sectionId });
-
-        reset({
-            method: 'GET',
-            URL: '',
-            description: '',
-            jsonSchema: '',
-            _id: '',
-            sectionId,
-        });
+        reset({ method: 'GET', URL: '', description: '', jsonSchema: '', _id: '', sectionId });
     };
 
     return (
@@ -106,21 +88,7 @@ export function CreateEndpointForm({ sectionId }: CreateEndpointFormProps) {
             </div>
 
             <div className="flex justify-end">
-                <Button
-                    variant="contained"
-                    type="submit"
-                    size="large"
-                    sx={{
-                        backgroundColor: 'var(--tertiary-bg)',
-                        color: 'var(--tertiary-text)',
-                        px: 4,
-                        '&:hover': {
-                            backgroundColor: 'rgba(20, 83, 45, 0.8)',
-                        },
-                    }}
-                >
-                    Create Endpoint
-                </Button>
+                <SubmitButton label="Create Endpoint" />
             </div>
         </form>
     );

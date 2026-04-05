@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { TextField, Button } from '@mui/material';
+import { TextField } from '@mui/material';
 import { Controller, useForm } from 'react-hook-form';
 import type { CreatedSectionOptions } from '@/types';
 import { useUpdateSection, useGetSections } from '@/hooks';
+import { SubmitButton } from '@/components';
 
 type UpdateSectionFormProps = {
     sectionId: string;
@@ -13,27 +14,21 @@ export function UpdateSectionForm({ sectionId }: UpdateSectionFormProps) {
     const { updateSection } = useUpdateSection();
 
     const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
-        defaultValues: {
-            sectionName: '',
-            sectionDescription: '',
-        },
+        defaultValues: { sectionName: '', sectionDescription: '' },
     });
+
+    const onSubmit = async (updatedSectionData: CreatedSectionOptions) => {
+        await updateSection({ sectionId, updatedSectionData });
+    };
 
     useEffect(() => {
         async function loadSection() {
             const sectionData = await getSectionById({ sectionId });
-
-            if (sectionData) {
-                reset({ ...sectionData });
-            }
+            if (sectionData) reset({ ...sectionData });
         }
 
         loadSection();
     }, [getSectionById, sectionId, reset]);
-
-    const onSubmit = async (updatedSectionData: CreatedSectionOptions) => {
-        await updateSection({ sectionId: sectionId, updatedSectionData });
-    };
 
     return (
         <form
@@ -80,21 +75,7 @@ export function UpdateSectionForm({ sectionId }: UpdateSectionFormProps) {
             </div>
 
             <div className="flex justify-end">
-                <Button
-                    variant="contained"
-                    type="submit"
-                    size="large"
-                    sx={{
-                        backgroundColor: 'var(--tertiary-bg)',
-                        color: 'var(--tertiary-text)',
-                        px: 4,
-                        '&:hover': {
-                            backgroundColor: 'rgba(20, 83, 45, 0.8)',
-                        },
-                    }}
-                >
-                    Update section
-                </Button>
+                <SubmitButton label="Update section" />
             </div>
         </form>
     );

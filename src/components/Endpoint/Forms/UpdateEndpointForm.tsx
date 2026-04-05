@@ -1,8 +1,9 @@
-import { TextField, Button, MenuItem } from '@mui/material';
+import { TextField, MenuItem } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
 import type { EndpointOptions } from '@/types';
 import { useUpdateEndpoint, useGetEndpoint } from '@/hooks';
 import { useEffect } from 'react';
+import { SubmitButton } from '@/components/Common/SubmitButton';
 
 type updateEndpointFormProps = {
     endpointId: string;
@@ -18,7 +19,7 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
     });
 
     useEffect(() => {
-        async function loadSection() {
+        async function loadEndpoint() {
             const endpointData = await getEndpointById({ sectionId, endpointId });
 
             if (endpointData) {
@@ -29,7 +30,7 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
             }
         }
 
-        loadSection();
+        loadEndpoint();
     }, [getEndpointById, sectionId, endpointId, reset]);
 
     const onSubmit = async (data: EndpointOptions) => {
@@ -103,21 +104,7 @@ export function UpdateEndpointForm({ endpointId, sectionId }: updateEndpointForm
             </div>
 
             <div className="flex justify-end">
-                <Button
-                    variant="contained"
-                    type="submit"
-                    size="large"
-                    sx={{
-                        backgroundColor: 'var(--tertiary-bg)',
-                        color: 'var(--tertiary-text)',
-                        px: 4,
-                        '&:hover': {
-                            backgroundColor: 'rgba(20, 83, 45, 0.8)',
-                        },
-                    }}
-                >
-                    Save Changes
-                </Button>
+                <SubmitButton label="Save Changes" />
             </div>
         </form>
     );

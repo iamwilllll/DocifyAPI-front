@@ -1,5 +1,6 @@
 export * from './Common/Modal';
 export * from './Common/FormContainer';
+export * from './Common/SubmitButton';
 
 export * from './Endpoint/EndpointItems';
 export * from './Endpoint/CreateEndpoint';
