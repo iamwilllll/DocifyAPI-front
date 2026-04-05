@@ -1,10 +1,7 @@
-import { useState, useMemo } from 'react';
 import type { EndpointOptions } from '@/types';
-import { chunkArray } from '@/helpers';
-import { EndpointItems, UpdateSectionForm, Modal, DeleteSectionForm, CreateEndpoint, SectionHeader } from '@/components';
-import { useDeleteSection } from '@/hooks';
+import { EndpointItems, Modal, DeleteSectionForm, CreateEndpoint, SectionHeader } from '@/components';
 import { useIsDeveloperMode } from '@/context';
-import { useFormContext } from '@/context';
+import { useSection } from '../../hooks/endpoint/useSectionItem';
 
 type SectionElementProps = {
     sectionId: string;
@@ -15,54 +12,41 @@ type SectionElementProps = {
 };
 
 export function SectionItem({ sectionId, name, description, endpoints, itemsPerTab = 10 }: SectionElementProps) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [activeTab, setActiveTab] = useState(0);
-    const [isDeleteModalVisible, setIsDeleteModalVisible] = useState(false);
-
-    const { setActiveForm } = useFormContext();
-    const { deleteSection } = useDeleteSection();
     const { isDeveloperMode } = useIsDeveloperMode();
-
-    const groupedItems = useMemo(() => chunkArray(endpoints, itemsPerTab), [endpoints, itemsPerTab]);
-    const safeActiveTab = activeTab < groupedItems.length ? activeTab : 0;
-    const currentItems = groupedItems[safeActiveTab] ?? [];
-
-    const handleToggle = () => setIsOpen((prev) => !prev);
-    const handleUpdate = () => setActiveForm({ component: UpdateSectionForm, props: { sectionId } });
-    const handleDelete = () => setIsDeleteModalVisible(true);
-    const confirmDelete = () => {
-        deleteSection({ sectionId });
-        setIsDeleteModalVisible(false);
-    };
+    const { state, actions } = useSection({ sectionId, endpoints, itemsPerTab });
 
     return (
         <>
-            <Modal changeModalVisibility={setIsDeleteModalVisible} isModalVisible={isDeleteModalVisible}>
-                <DeleteSectionForm sectionName={name} onCancel={() => setIsDeleteModalVisible(false)} onConfirm={confirmDelete} />
+            <Modal changeModalVisibility={() => actions.closeModal(false)} isModalVisible={state.isDeleteModalVisible}>
+                <DeleteSectionForm
+                    sectionName={name}
+                    onCancel={() => actions.closeModal(false)}
+                    onConfirm={actions.confirmDelete}
+                />
             </Modal>
 
             <section id={sectionId} className="border-primary-border bg-primary-bg my-4 w-full overflow-hidden rounded border">
                 <SectionHeader
-                    handleToggle={handleToggle}
-                    isOpen={isOpen}
                     name={name}
+                    handleToggle={actions.toggle}
+                    isOpen={state.isOpen}
                     description={description}
-                    handleUpdate={handleUpdate}
-                    handleDelete={handleDelete}
+                    handleUpdate={actions.update}
+                    handleDelete={actions.delete}
                 />
 
-                {isOpen && (
+                {state.isOpen && (
                     <section className="border-primary-border bg-primary-bg border-t p-5">
                         <div className="flex flex-col gap-6">
-                            {groupedItems.length > 1 && (
+                            {state.groupedItems.length > 1 && (
                                 <nav className="flex items-center">
                                     <ul className="flex flex-wrap gap-2">
-                                        {groupedItems.map((_, index) => (
+                                        {state.groupedItems.map((_, index) => (
                                             <li key={`tab-${sectionId}-${index}`}>
                                                 <button
-                                                    onClick={() => setActiveTab(index)}
+                                                    onClick={() => actions.setActiveTab(index)}
                                                     className={`rounded px-3 py-1.5 text-sm transition ${
-                                                        safeActiveTab === index
+                                                        state.activeTab === index
                                                             ? 'bg-blue-600 text-white'
                                                             : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
                                                     }`}
@@ -76,7 +60,7 @@ export function SectionItem({ sectionId, name, description, endpoints, itemsPerT
                             )}
 
                             <div className="space-y-3">
-                                {currentItems.map((endpoint) => (
+                                {state.currentItems.map((endpoint) => (
                                     <article key={endpoint._id}>
                                         <EndpointItems {...endpoint} endpointId={endpoint._id} sectionId={sectionId} />
                                     </article>
