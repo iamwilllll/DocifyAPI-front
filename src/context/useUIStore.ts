@@ -1,19 +1,5 @@
 import { create } from 'zustand';
-
-type ModalT = {
-    isVisible: boolean;
-    changeVisibility: () => void;
-};
-
-type LoadingT = {
-    isLoading: boolean;
-    setIsLoading: (value: boolean) => void;
-};
-
-type IsDeveloperModeT = {
-    isDeveloperMode: boolean;
-    changeDeveloperMode: (value: boolean) => void;
-};
+import type { ModalT, LoadingT, IsDeveloperModeT } from '@/types';
 
 export const useModal = create<ModalT>()((set) => ({
     isVisible: false,

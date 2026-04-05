@@ -1,14 +1,9 @@
 import { create } from 'zustand';
-
-type Alert = {
-    severity: 'error' | 'warning' | 'info' | 'success';
-    message: string;
-    autoHideDuration?: number; // Optional: duration in milliseconds to auto-hide the alert
-};
+import type { AlertT } from '@/types';
 
 interface AlertState {
-    alerts: Alert[];
-    addAlert: (alert: Alert) => void;
+    alerts: AlertT[];
+    addAlert: (alert: AlertT) => void;
 }
 
 export const useAlertStore = create<AlertState>((set) => ({

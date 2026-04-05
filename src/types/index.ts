@@ -1,3 +1,5 @@
+export * from './context';
+
 import type { ReactNode } from 'react';
 
 type JsonPrimitive = string | number | boolean | null;
@@ -46,3 +48,10 @@ export type ActiveFormType = {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     props?: any;
 } | null;
+
+export type SectionT = {
+    _id: string;
+    sectionName: string;
+    sectionDescription: string;
+    endpoints: EndpointOptions[];
+};
