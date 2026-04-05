@@ -1,12 +1,12 @@
-import { chunkArray } from '@/helpers';
-import { useDeleteSection } from '@/hooks';
-import { useFormContext } from '@/context';
-import type { EndpointOptions } from '@/types';
 import { useMemo, useState } from 'react';
-import { UpdateSectionForm } from '../../components/Section/Forms/UpdateSectionForm';
+import { useFormContext } from '@/shared/context';
+import { chunkArray } from '@/shared/helpers';
+import type { EndpointT } from '@/features/endpoint/types';
+import { useDeleteSection } from '@/features/section/hooks';
+import { UpdateSectionForm } from '@/features/section/forms';
 
 type SectionElementProps = {
-    endpoints: EndpointOptions[];
+    endpoints: EndpointT[];
     sectionId: string;
     itemsPerTab: number;
 };

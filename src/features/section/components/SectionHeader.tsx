@@ -1,4 +1,4 @@
-import { useIsDeveloperMode } from '@/context';
+import { useIsDeveloperMode } from '@/shared/context';
 
 type SectionHeaderProps = {
     handleToggle: () => void;
@@ -8,6 +8,7 @@ type SectionHeaderProps = {
     name: string;
     description: string;
 };
+
 export function SectionHeader({ handleToggle, isOpen, name, description, handleUpdate, handleDelete }: SectionHeaderProps) {
     const { isDeveloperMode } = useIsDeveloperMode();
 

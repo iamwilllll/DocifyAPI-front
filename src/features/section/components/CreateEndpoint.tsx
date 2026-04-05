@@ -1,5 +1,5 @@
-import { CreateEndpointForm } from '@/components';
-import { useFormContext } from '@/context';
+import { useFormContext } from '@/shared/context';
+import { CreateEndpointForm } from '@/features/endpoint/forms';
 
 type CreateEndpointProps = {
     sectionId: string;

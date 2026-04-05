@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
-import { api } from '@/config';
-import { useLoading, useSectionStore } from '@/context';
-import { showError } from '@/errors';
+import { api } from '@/shared/config';
+import { useLoading, useSectionStore } from '@/shared/context';
+import { showError } from '@/shared/errors';
 
 export function useGetSections() {
     const { setSections } = useSectionStore();

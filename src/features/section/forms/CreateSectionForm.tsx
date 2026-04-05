@@ -1,15 +1,15 @@
 import { TextField, Button } from '@mui/material';
 import { useForm, Controller } from 'react-hook-form';
-import type { CreatedSectionOptions } from '@/types';
-import { useCreateSection } from '@/hooks';
+import { useCreateSection } from '@/features/section/hooks';
+import type { SectionOptionsT } from '@/features/section/types';
 
 export function CreateSectionForm() {
     const { createSection } = useCreateSection();
-    const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
+    const { control, handleSubmit, formState, reset } = useForm<SectionOptionsT>({
         defaultValues: { sectionName: '', sectionDescription: '' },
     });
 
-    const onSubmit = async (sectionData: CreatedSectionOptions) => {
+    const onSubmit = async (sectionData: SectionOptionsT) => {
         await createSection(sectionData);
         reset();
     };

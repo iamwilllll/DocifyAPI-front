@@ -1,13 +1,17 @@
-import type { EndpointOptions } from '@/types';
-import { EndpointItems, Modal, DeleteSectionForm, CreateEndpoint, SectionHeader } from '@/components';
-import { useIsDeveloperMode } from '@/context';
-import { useSection } from '../../hooks/endpoint/useSectionItem';
+import type { EndpointT } from '@/features/endpoint/types';
+import { DeleteSectionForm } from '@/features/section/forms';
+import { CreateEndpoint } from '@/features/section/components';
+import { EndpointItems } from '@/features/endpoint/EndpointItems';
+import { SectionHeader } from '@/features/section/components';
+import { useIsDeveloperMode } from '@/shared/context';
+import { useSection } from '@/features/section/hooks';
+import { Modal } from '@/shared/components';
 
 type SectionElementProps = {
     sectionId: string;
     name: string;
     description: string;
-    endpoints: EndpointOptions[];
+    endpoints: EndpointT[];
     itemsPerTab?: number;
 };
 

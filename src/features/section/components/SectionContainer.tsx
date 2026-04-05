@@ -1,5 +1,5 @@
-import { SectionItem } from '@/components';
-import { useSectionStore } from '@/context';
+import { useSectionStore } from '@/shared/context';
+import { SectionItem } from '@/features/section/SectionItem';
 
 export function SectionContainer({ className = '' }: { className: string }) {
     const { sections } = useSectionStore();

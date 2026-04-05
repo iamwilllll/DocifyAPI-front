@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { TextField } from '@mui/material';
 import { Controller, useForm } from 'react-hook-form';
-import type { CreatedSectionOptions } from '@/types';
-import { useUpdateSection, useGetSections } from '@/hooks';
-import { SubmitButton } from '@/components';
+import { SubmitButton } from '@/shared/components';
+import { useUpdateSection, useGetSections } from '@/features/section/hooks';
+import type { SectionOptionsT } from '@/features/section/types';
 
 type UpdateSectionFormProps = {
     sectionId: string;
@@ -13,11 +13,11 @@ export function UpdateSectionForm({ sectionId }: UpdateSectionFormProps) {
     const { getSectionById } = useGetSections();
     const { updateSection } = useUpdateSection();
 
-    const { control, handleSubmit, formState, reset } = useForm<CreatedSectionOptions>({
+    const { control, handleSubmit, formState, reset } = useForm<SectionOptionsT>({
         defaultValues: { sectionName: '', sectionDescription: '' },
     });
 
-    const onSubmit = async (updatedSectionData: CreatedSectionOptions) => {
+    const onSubmit = async (updatedSectionData: SectionOptionsT) => {
         await updateSection({ sectionId, updatedSectionData });
     };
 
