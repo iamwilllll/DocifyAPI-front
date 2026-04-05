@@ -18,3 +18,9 @@ export type AlertT = {
     message: string;
     autoHideDuration?: number;
 };
+
+export type ActiveFormT = {
+    component: React.ElementType;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    props?: any;
+} | null;
