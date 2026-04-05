@@ -1,4 +1,4 @@
-import { useFormContext } from '@/context';
+import { useFormContext } from '@/shared/context';
 
 type FormContainerProps = {
     className?: string;

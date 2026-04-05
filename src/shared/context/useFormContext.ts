@@ -1,9 +1,9 @@
 import { createContext, useContext } from 'react';
-import type { ActiveFormType } from '@/types';
+import type { ActiveFormT } from '@/shared/types';
 
 type FormContextT = {
-    activeForm: ActiveFormType;
-    setActiveForm: React.Dispatch<React.SetStateAction<ActiveFormType>>;
+    activeForm: ActiveFormT;
+    setActiveForm: React.Dispatch<React.SetStateAction<ActiveFormT>>;
 };
 
 export const FormContext = createContext<FormContextT | null>(null);

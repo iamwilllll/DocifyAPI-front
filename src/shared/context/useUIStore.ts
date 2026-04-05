@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ModalT, LoadingT, IsDeveloperModeT } from '@/types';
+import type { ModalT, LoadingT, IsDeveloperModeT } from '@/shared/types';
 
 export const useModal = create<ModalT>()((set) => ({
     isVisible: false,

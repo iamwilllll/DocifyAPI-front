@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { AlertT } from '@/types';
+import type { AlertT } from '@/shared/types';
 
 interface AlertState {
     alerts: AlertT[];

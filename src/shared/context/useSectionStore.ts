@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { SectionT } from '@/types';
+import type { SectionT } from '@/features/section/types';
 
 interface SectionState {
     sections: SectionT[];

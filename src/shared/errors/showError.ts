@@ -1,4 +1,4 @@
-import { useAlertStore } from '@/context';
+import { useAlertStore } from '@/shared/context';
 
 export function showError(error: unknown) {
     const { addAlert } = useAlertStore.getState();
